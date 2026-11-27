@@ -5,7 +5,7 @@ Byte streams recorded from the board's UART, kept exactly as they arrived: nothi
 ## Rules
 
 - A dump is raw. It is recorded with the port in raw mode, and it starts and ends wherever the recording did, so its first and its last frame may be cut.
-- Every dump has one row in the table of its folder's README: the file, when it was recorded, the firmware commit the board was running and what differed from that commit if the tree was not clean, how it was recorded, and what happened on the bench, in order.
+- Every dump has one row in the table of its folder's README: the file, when it was recorded, the firmware commit the board was running and what differed from that commit if the tree was not clean, how it was recorded, its size and SHA-256, and what happened on the bench, in order.
 - A dump is never edited. A shortened or corrected copy is a new file, and its row names the original.
 - Git stores everything under `dumps/` as binary, the notes excepted (`.gitattributes`). This machine sets `core.autocrlf=input`, and without the attribute a capture that looks like text would lose its carriage returns at commit.
 
