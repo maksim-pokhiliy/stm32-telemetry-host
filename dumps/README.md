@@ -12,6 +12,6 @@ Byte streams recorded from the board's UART, kept exactly as they arrived: nothi
 
 ## Layout
 
-- `m6/`: recorded during the M6 milestone of the firmware, while the frame format was being built. They are the bench evidence of that milestone. A dump recorded before the format settled may be in a layout that did not survive, which is why each row names its commit.
+- `m6/`: recorded during the M6 milestone of the firmware, while the frame format was being built. They are the bench evidence of that milestone. A dump recorded before the format settled may be in a layout that did not survive, which is why each row names its commit. `m6/stream-reconnect/` holds the five captures of one experiment, with a README and a table of its own.
 
 Which dumps the parser is tested against is chosen in M7, from the ones in the final format.

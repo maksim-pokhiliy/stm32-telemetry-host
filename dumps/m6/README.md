@@ -1,6 +1,6 @@
 # Dumps of the firmware's M6
 
-Recorded from 27 Nov 2026, while the frame format was being built. One row per file; the rules are in [../README.md](../README.md).
+Recorded from 27 Nov 2026, while the frame format was being built. One row per file; the rules are in [../README.md](../README.md). The five captures of the reconnection experiment have a folder and a table of their own, [stream-reconnect/](stream-reconnect/README.md).
 
 | File | Recorded | Firmware commit | How | Size and SHA-256 | What happened, in order |
 |---|---|---|---|---|---|
