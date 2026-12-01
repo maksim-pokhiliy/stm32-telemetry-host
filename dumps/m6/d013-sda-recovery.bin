@@ -1,0 +1,716 @@
+416 652 13344 -3816 -820 104 -38
+temp_centi=2530
+bmp raw_press=332068 raw_temp=531048 temp_centi=2377 press_q24_8=26351912 press_pa=102937
+398 636 13324 -3819 -822 105 -39
+temp_centi=2529
+bmp raw_press=332069 raw_temp=531048 temp_centi=2377 press_q24_8=26351869 press_pa=102936
+404 638 13326 -3819 -818 105 -35
+temp_centi=2529
+bmp raw_press=3320414 536 13294 -3776 -814 102 -37
+temp_centi=2542
+bmp raw_press=332265 raw_temp=531728 temp_centi=2399 press_q24_8=26352654 press_pa=102940
+432 542 13312 -3777 -794 64 -35
+temp_centi=2542
+bmp raw_press=332261 raw_temp=531728 temp_centi=2399 press_q24_8=26352831 press_pa=102940
+476 580 13322 -3776 -793 66 -33
+temp_centi=2542
+bmp raw_press=332264 raw_temp=531728 temp_centi=2399 press_q24_8=26352699 press_pa=102940
+448 560 13290 -3773 -817 104 -40
+temp_centi=2543
+bmp raw_press=332266 raw_temp=531728 temp_centi=2399 press_q24_8=26352611 press_pa=102939
+472 552 13332 -3773 -808 88 -36
+temp_centi=2543
+bmp raw_press=332266 raw_temp=531728 temp_centi=2399 press_q24_8=26352611 press_pa=102939
+uptime_s=160 recover=0 bus_clear=0
+mpu: ok=10 nack=0 timeout=0 bus=0 other=0
+bmp: ok=10 nack=0 timeout=0 bus=0 other=0 comp_error=0
+  last mpu: 472 552 13332 -3773 -808 88 -36
+  last bmp: temp_centi=2399 press_pa=102939
+474 572 13306 -3775 -824 110 -37
+temp_centi=2542
+bmp raw_press=332271 raw_temp=531736 temp_centi=2399 press_q24_8=26352502 press_pa=102939
+432 564 13300 -3772 -814 97 -38
+temp_centi=2543
+bmp raw_press=332269 raw_temp=531736 temp_centi=2399 press_q24_8=26352589 press_pa=102939
+470 558 13336 -3775 -817 101 -37
+temp_centi=2542
+bmp raw_press=332271 raw_temp=531736 temp_centi=2399 press_q24_8=26352502 press_pa=102939
+420 536 13306 -3777 -817 106 -38
+temp_centi=2542
+bmp raw_press=332268 raw_temp=531736 temp_centi=2399 press_q24_8=26352634 press_pa=102939
+458 544 13330 -3776 -813 92 -37
+temp_centi=2542
+bmp raw_press=332271 raw_temp=531736 temp_centi=2399 press_q24_8=26352502 press_pa=102939
+430 532 13344 -3776 -824 110 -37
+temp_centi=2542
+bmp raw_press=332269 raw_temp=531736 temp_centi=2399 press_q24_8=26352589 press_pa=102939
+432 548 13342 -3775 -815 95 -34
+temp_centi=2542
+bmp raw_press=332268 raw_temp=531736 temp_centi=2399 press_q24_8=26352634 press_pa=102939
+458 568 13326 -3776 -824 109 -40
+temp_centi=2542
+bmp raw_press=332267 raw_temp=531736 temp_centi=2399 press_q24_8=26352678 press_pa=102940
+424 530 13316 -3775 -815 99 -37
+temp_centi=2542
+bmp raw_press=332266 raw_temp=531736 temp_centi=2399 press_q24_8=26352721 press_pa=102940
+466 562 13348 -3779 -823 103 -39
+temp_centi=2541
+bmp raw_press=332269 raw_temp=531736 temp_centi=2399 press_q24_8=26352589 press_pa=102939
+uptime_s=161 recover=0 bus_clear=0
+mpu: ok=10 nack=0 timeout=0 bus=0 other=0
+bmp: ok=10 nack=0 timeout=0 bus=0 other=0 comp_error=0
+  last mpu: 466 562 13348 -3779 -823 103 -39
+  last bmp: temp_centi=2399 press_pa=102939
+412 530 13312 -3774 -819 110 -42
+temp_centi=2543
+bmp raw_press=332272 raw_temp=531744 temp_centi=2399 press_q24_8=26352569 press_pa=102939
+468 554 13342 -3777 -815 98 -39
+temp_centi=2542
+bmp raw_press=332273 raw_temp=531736 temp_centi=2399 press_q24_8=26352414 press_pa=102939
+416 552 13348 -3776 -822 109 -37
+temp_centi=2542
+bmp raw_press=332273 raw_temp=531736 temp_centi=2399 press_q24_8=26352414 press_pa=102939
+442 538 13332 -3771 -809 98 -40
+temp_centi=2543
+bmp raw_press=332270 raw_temp=531744 temp_centi=2399 press_q24_8=26352656 press_pa=102940
+450 564 13314 -3774 -820 110 -36
+temp_centi=2543
+bmp raw_press=332268 raw_temp=531744 temp_centi=2399 press_q24_8=26352745 press_pa=102940
+442 542 13338 -3777 -815 99 -35
+temp_centi=2542
+bmp raw_press=332265 raw_temp=531744 temp_centi=2399 press_q24_8=26352877 press_pa=102940
+468 560 13338 -3774 -818 107 -36
+temp_centi=2543
+bmp raw_press=332267 raw_temp=531744 temp_centi=2399 press_q24_8=26352790 press_pa=102940
+438 520 13320 -3770 -815 102 -36
+temp_centi=2544
+bmp raw_press=332269 raw_temp=531744 temp_centi=2399 press_q24_8=26352701 press_pa=102940
+466 546 13348 -3775 -814 100 -38
+temp_centi=2542
+bmp raw_press=332266 raw_temp=531736 temp_centi=2399 press_q24_8=26352721 press_pa=102940
+434 558 13338 -3775 -819 106 -33
+temp_centi=2542
+bmp raw_press=332266 raw_temp=531736 temp_centi=2399 press_q24_8=26352721 press_pa=102940
+uptime_s=162 recover=0 bus_clear=0
+mpu: ok=10 nack=0 timeout=0 bus=0 other=0
+bmp: ok=10 nack=0 timeout=0 bus=0 other=0 comp_error=0
+  last mpu: 434 558 13338 -3775 -819 106 -33
+  last bmp: temp_centi=2399 press_pa=102940
+442 550 13314 -3776 -813 98 -41
+temp_centi=2542
+bmp raw_press=332267 raw_temp=531736 temp_centi=2399 press_q24_8=26352678 press_pa=102940
+454 536 13316 -3779 -822 110 -40
+temp_centi=2541
+bmp raw_press=332270 raw_temp=531736 temp_centi=2399 press_q24_8=26352546 press_pa=102939
+440 556 13338 -3779 -815 99 -39
+temp_centi=2541
+bmp raw_press=332271 raw_temp=531736 temp_centi=2399 press_q24_8=26352502 press_pa=102939
+454 550 13322 -3777 -818 106 -40
+temp_centi=2542
+bmp raw_press=332271 raw_temp=531736 temp_centi=2399 press_q24_8=26352502 press_pa=102939
+434 534 13356 -3774 -817 104 -36
+temp_centi=2543
+bmp raw_press=332270 raw_temp=531736 temp_centi=2399 press_q24_8=26352546 press_pa=102939
+454 560 13342 -3769 -820 107 -35
+temp_centi=2544
+bmp raw_press=332265 raw_temp=531736 temp_centi=2399 press_q24_8=26352766 press_pa=102940
+438 536 13308 -3773 -822 105 -38
+temp_centi=2543
+bmp raw_press=332264 raw_temp=531744 temp_centi=2399 press_q24_8=26352921 press_pa=102941
+450 534 13322 -3774 -815 104 -33
+temp_centi=2543
+bmp raw_press=332266 raw_temp=531744 temp_centi=2399 press_q24_8=26352833 press_pa=102940
+444 548 13334 -3773 -819 110 -37
+temp_centi=2543
+bmp raw_press=332268 raw_temp=531744 temp_centi=2399 press_q24_8=26352745 press_pa=102940
+450 548 13340 -3772 -816 102 -41
+temp_centi=2543
+bmp raw_press=332268 raw_temp=531744 temp_centi=2399 press_q24_8=26352745 press_pa=102940
+uptime_s=163 recover=0 bus_clear=0
+mpu: ok=10 nack=0 timeout=0 bus=0 other=0
+bmp: ok=10 nack=0 timeout=0 bus=0 other=0 comp_error=0
+  last mpu: 450 548 13340 -3772 -816 102 -41
+  last bmp: temp_centi=2399 press_pa=102940
+468 562 13328 -3777 -824 101 -36
+temp_centi=2542
+bmp raw_press=332269 raw_temp=531752 temp_centi=2399 press_q24_8=26352804 press_pa=102940
+438 544 13312 -3774 -817 100 -33
+temp_centi=2543
+bmp raw_press=332268 raw_temp=531752 temp_centi=2399 press_q24_8=26352847 press_pa=102940
+450 544 13316 -3771 -820 112 -37
+temp_centi=2543
+bmp raw_press=332267 raw_temp=531752 temp_centi=2399 press_q24_8=26352892 press_pa=102940
+420 536 13348 -3775 -815 113 -38
+temp_centi=2542
+bmp raw_press=332266 raw_temp=531752 temp_centi=2399 press_q24_8=26352935 press_pa=102941
+448 552 13320 -3773 -814 99 -37
+temp_centi=2543
+bmp raw_press=332262 raw_temp=531752 temp_centi=2399 press_q24_8=26353112 press_pa=102941
+426 542 13342 -3777 -821 113 -38
+temp_centi=2542
+bmp raw_press=332266 raw_temp=531760 temp_centi=2400 press_q24_8=26353047 press_pa=102941
+430 546 13322 -3772 -818 97 -42
+temp_centi=2543
+bmp raw_press=332267 raw_temp=531768 temp_centi=2400 press_q24_8=26353114 press_pa=102941
+442 546 13318 -3772 -819 112 -41
+temp_centi=2543
+bmp raw_press=332272 raw_temp=531760 temp_centi=2400 press_q24_8=26352782 press_pa=102940
+460 550 13334 -3773 -814 92 -40
+temp_centi=2543
+bmp raw_press=332273 raw_temp=531760 temp_centi=2400 press_q24_8=26352739 press_pa=102940
+434 558 13330 -3777 -819 114 -36
+temp_centi=2542
+bmp raw_press=332280 raw_temp=531760 temp_centi=2400 press_q24_8=26352430 press_pa=102939
+uptime_s=164 recover=0 bus_clear=0
+mpu: ok=10 nack=0 timeout=0 bus=0 other=0
+bmp: ok=10 nack=0 timeout=0 bus=0 other=0 comp_error=0
+  last mpu: 434 558 13330 -3777 -819 114 -36
+  last bmp: temp_centi=2400 press_pa=102939
+450 544 13318 -3773 -819 112 -39
+temp_centi=2543
+bmp raw_press=332286 raw_temp=531760 temp_centi=2400 press_q24_8=26352166 press_pa=102938
+444 558 13314 -3771 -821 106 -41
+temp_centi=2543
+bmp raw_press=332280 raw_temp=531768 temp_centi=2400 press_q24_8=26352542 press_pa=102939
+428 548 13308 -3770 -820 102 -37
+temp_centi=2544
+bmp raw_press=332280 raw_temp=531768 temp_centi=2400 press_q24_8=26352542 press_pa=102939
+458 556 13334 -3770 -818 108 -37
+temp_centi=2544
+bmp raw_press=332282 raw_temp=531776 temp_centi=2400 press_q24_8=26352565 press_pa=102939
+430 548 13336 -3768 -821 143 -41
+temp_centi=2544
+bmp raw_press=332280 raw_temp=531776 temp_centi=2400 press_q24_8=26352652 press_pa=102940
+454 548 13310 -3768 -818 100 -42
+temp_centi=2544
+bmp raw_press=332285 raw_temp=531776 temp_centi=2400 press_q24_8=26352433 press_pa=102939
+436 552 13330 -3766 -822 93 -31
+temp_centi=2545
+bmp raw_press=332285 raw_temp=531776 temp_centi=2400 press_q24_8=26352433 press_pa=102939
+424 552 13330 -3767 -818 105 -36
+temp_centi=2545
+bmp raw_press=332288 raw_temp=531776 temp_centi=2400 press_q24_8=26352300 press_pa=102938
+454 540 13338 -3767 -816 110 -35
+temp_centi=2545
+bmp raw_press=332285 raw_temp=531776 temp_centi=2400 press_q24_8=26352433 press_pa=102939
+432 532 13340 -3766 -817 112 -38
+temp_centi=2545
+bmp raw_press=332283 raw_temp=531784 temp_centi=2400 press_q24_8=26352632 press_pa=102939
+uptime_s=165 recover=0 bus_clear=0
+mpu: ok=10 nack=0 timeout=0 bus=0 other=0
+bmp: ok=10 nack=0 timeout=0 bus=0 other=0 comp_error=0
+  last mpu: 432 532 13340 -3766 -817 112 -38
+  last bmp: temp_centi=2400 press_pa=102939
+428 554 13338 -3767 -819 91 -37
+temp_centi=2545
+bmp raw_press=332286 raw_temp=531784 temp_centi=2400 press_q24_8=26352500 press_pa=102939
+432 536 13336 -3768 -819 99 -37
+temp_centi=2544
+bmp raw_press=332287 raw_temp=531784 temp_centi=2400 press_q24_8=26352456 press_pa=102939
+442 540 13338 -3770 -820 103 -41
+temp_centi=2544
+bmp raw_press=332286 raw_temp=531784 temp_centi=2400 press_q24_8=26352500 press_pa=102939
+438 544 13336 -3770 -818 113 -38
+temp_centi=2544
+bmp raw_press=332284 raw_temp=531776 temp_centi=2400 press_q24_8=26352477 press_pa=102939
+426 562 13332 -3772 -814 98 -38
+temp_centi=2543
+bmp raw_press=332285 raw_temp=531776 temp_centi=2400 press_q24_8=26352433 press_pa=102939
+426 560 13324 -3768 -819 93 -38
+temp_centi=2544
+bmp raw_press=332286 raw_temp=531784 temp_centi=2400 press_q24_8=26352500 press_pa=102939
+442 532 13330 -3767 -815 99 -36
+temp_centi=2545
+bmp raw_press=332289 raw_temp=531784 temp_centi=2400 press_q24_8=26352368 press_pa=102938
+438 548 13326 -3768 -821 119 -41
+temp_centi=2544
+bmp raw_press=332289 raw_temp=531776 temp_centi=2400 press_q24_8=26352257 press_pa=102938
+418 550 13340 -3767 -820 106 -39
+temp_centi=2545
+bmp raw_press=332285 raw_temp=531784 temp_centi=2400 press_q24_8=26352544 press_pa=102939
+438 548 13340 -3766 -814 100 -40
+temp_centi=2545
+bmp raw_press=332287 raw_temp=531784 temp_centi=2400 press_q24_8=26352456 press_pa=102939
+uptime_s=166 recover=0 bus_clear=0
+mpu: ok=10 nack=0 timeout=0 bus=0 other=0
+bmp: ok=10 nack=0 timeout=0 bus=0 other=0 comp_error=0
+  last mpu: 438 548 13340 -3766 -814 100 -40
+  last bmp: temp_centi=2400 press_pa=102939
+426 544 13330 -3765 -823 118 -37
+temp_centi=2545
+bmp raw_press=332287 raw_temp=531784 temp_centi=2400 press_q24_8=26352456 press_pa=102939
+mpu read: status=0x00000006
+bmp read: status=0x00000006
+uptime_s=167 recover=2 bus_clear=2
+mpu: ok=1 nack=0 timeout=0 bus=1 other=0 not_ready
+bmp: ok=1 nack=0 timeout=0 bus=1 other=0 comp_error=0 not_ready
+uptime_s=168 recover=4 bus_clear=4
+mpu: ok=0 nack=0 timeout=0 bus=0 other=0 not_ready
+bmp: ok=0 nack=0 timeout=0 bus=0 other=0 comp_error=0 not_ready
+uptime_s=169 recover=6 bus_clear=5
+mpu: ok=0 nack=0 timeout=0 bus=0 other=0 not_ready
+bmp: ok=0 nack=0 timeout=0 bus=0 other=0 comp_error=0 not_ready
+uptime_s=170 recover=8 bus_clear=7
+mpu: ok=0 nack=0 timeout=0 bus=0 other=0 not_ready
+bmp: ok=0 nack=0 timeout=0 bus=0 other=0 comp_error=0 not_ready
+uptime_s=171 recover=11 bus_clear=10
+mpu: ok=0 nack=0 timeout=0 bus=0 other=0 not_ready
+bmp: ok=0 nack=0 timeout=0 bus=0 other=0 comp_error=0 not_ready
+uptime_s=172 recover=13 bus_clear=12
+mpu: ok=0 nack=0 timeout=0 bus=0 other=0 not_ready
+bmp: ok=0 nack=0 timeout=0 bus=0 other=0 comp_error=0 not_ready
+uptime_s=173 recover=15 bus_clear=14
+mpu: ok=0 nack=0 timeout=0 bus=0 other=0 not_ready
+bmp: ok=0 nack=0 timeout=0 bus=0 other=0 comp_error=0 not_ready
+uptime_s=174 recover=17 bus_clear=16
+mpu: ok=0 nack=0 timeout=0 bus=0 other=0 not_ready
+bmp: ok=0 nack=0 timeout=0 bus=0 other=0 comp_error=0 not_ready
+uptime_s=175 recover=19 bus_clear=18
+mpu: ok=0 nack=0 timeout=0 bus=0 other=0 not_ready
+bmp: ok=0 nack=0 timeout=0 bus=0 other=0 comp_error=0 not_ready
+uptime_s=176 recover=21 bus_clear=20
+mpu: ok=0 nack=0 timeout=0 bus=0 other=0 not_ready
+bmp: ok=0 nack=0 timeout=0 bus=0 other=0 comp_error=0 not_ready
+uptime_s=177 recover=23 bus_clear=22
+mpu: ok=0 nack=0 timeout=0 bus=0 other=0 not_ready
+bmp: ok=0 nack=0 timeout=0 bus=0 other=0 comp_error=0 not_ready
+uptime_s=178 recover=25 bus_clear=24
+mpu: ok=0 nack=0 timeout=0 bus=0 other=0 not_ready
+bmp: ok=0 nack=0 timeout=0 bus=0 other=0 comp_error=0 not_ready
+uptime_s=179 recover=27 bus_clear=26
+mpu: ok=0 nack=0 timeout=0 bus=0 other=0 not_ready
+bmp: ok=0 nack=0 timeout=0 bus=0 other=0 comp_error=0 not_ready
+uptime_s=180 recover=29 bus_clear=28
+mpu: ok=0 nack=0 timeout=0 bus=0 other=0 not_ready
+bmp: ok=0 nack=0 timeout=0 bus=0 other=0 comp_error=0 not_ready
+uptime_s=181 recover=31 bus_clear=30
+mpu: ok=0 nack=0 timeout=0 bus=0 other=0 not_ready
+bmp: ok=0 nack=0 timeout=0 bus=0 other=0 comp_error=0 not_ready
+bmp raw_press=332341 raw_temp=531952 temp_centi=2406 press_q24_8=26352404 press_pa=102939
+bmp raw_press=332337 raw_temp=531944 temp_centi=2405 press_q24_8=26352469 press_pa=102939
+bmp raw_press=332337 raw_temp=531936 temp_centi=2405 press_q24_8=26352357 press_pa=102938
+bmp raw_press=332334 raw_temp=531936 temp_centi=2405 press_q24_8=26352489 press_pa=102939
+bmp read: status=0x00000006
+uptime_s=182 recover=33 bus_clear=31
+mpu: ok=0 nack=0 timeout=0 bus=0 other=0 not_ready
+bmp: ok=4 nack=0 timeout=0 bus=1 other=0 comp_error=0 not_ready
+bmp raw_press=332357 raw_temp=532008 temp_centi=2407 press_q24_8=26352477 press_pa=102939
+uptime_s=183 recover=34 bus_clear=31
+mpu: ok=0 nack=0 timeout=0 bus=0 other=0 not_ready
+bmp: ok=1 nack=0 timeout=0 bus=0 other=0 comp_error=0
+  last bmp: temp_centi=2407 press_pa=102939
+bmp raw_press=332357 raw_temp=531992 temp_centi=2407 press_q24_8=26352255 press_pa=102938
+bmp raw_press=332356 raw_temp=531984 temp_centi=2407 press_q24_8=26352188 press_pa=102938
+bmp raw_press=332355 raw_temp=531968 temp_centi=2406 press_q24_8=26352009 press_pa=102937
+bmp raw_press=332348 raw_temp=531952 temp_centi=2406 press_q24_8=26352096 press_pa=102937
+422 534 13316 -3758 -816 70 -40
+temp_centi=2547
+bmp raw_press=332347 raw_temp=531952 temp_centi=2406 press_q24_8=26352139 press_pa=102938
+434 580 13304 -3753 -812 87 -36
+temp_centi=2549
+bmp raw_press=332343 raw_temp=531936 temp_centi=2405 press_q24_8=26352094 press_pa=102937
+448 552 13328 -3753 -810 92 -39
+temp_centi=2549
+bmp raw_press=332340 raw_temp=531928 temp_centi=2405 press_q24_8=26352115 press_pa=102937
+388 532 13316 -3751 -814 98 -34
+temp_centi=2549
+bmp raw_press=332340 raw_temp=531928 temp_centi=2405 press_q24_8=26352115 press_pa=102937
+454 562 13332 -3752 -817 103 -38
+temp_centi=2549
+bmp raw_press=332337 raw_temp=531928 temp_centi=2405 press_q24_8=26352247 press_pa=102938
+444 556 13328 -3755 -816 104 -40
+temp_centi=2548
+bmp raw_press=332332 raw_temp=531936 temp_centi=2405 press_q24_8=26352578 press_pa=102939
+uptime_s=184 recover=34 bus_clear=31
+mpu: ok=6 nack=0 timeout=0 bus=0 other=0
+bmp: ok=10 nack=0 timeout=0 bus=0 other=0 comp_error=0
+  last mpu: 444 556 13328 -3755 -816 104 -40
+  last bmp: temp_centi=2405 press_pa=102939
+438 548 13318 -3752 -812 93 -34
+temp_centi=2549
+bmp raw_press=332333 raw_temp=531928 temp_centi=2405 press_q24_8=26352422 press_pa=102939
+418 530 13322 -3753 -818 108 -39
+temp_centi=2549
+bmp raw_press=332331 raw_temp=531928 temp_centi=2405 press_q24_8=26352511 press_pa=102939
+446 542 13338 -3759 -818 105 -37
+temp_centi=2547
+bmp raw_press=332333 raw_temp=531928 temp_centi=2405 press_q24_8=26352422 press_pa=102939
+446 552 13312 -3753 -817 105 -36
+temp_centi=2549
+bmp raw_press=332331 raw_temp=531928 temp_centi=2405 press_q24_8=26352511 press_pa=102939
+424 538 13288 -3757 -814 100 -38
+temp_centi=2548
+bmp raw_press=332332 raw_temp=531936 temp_centi=2405 press_q24_8=26352578 press_pa=102939
+448 554 13326 -3753 -818 103 -36
+temp_centi=2549
+bmp raw_press=332329 raw_temp=531936 temp_centi=2405 press_q24_8=26352710 press_pa=102940
+436 554 13332 -3753 -819 106 -38
+temp_centi=2549
+bmp raw_press=332329 raw_temp=531936 temp_centi=2405 press_q24_8=26352710 press_pa=102940
+456 554 13338 -3752 -815 102 -35
+temp_centi=2549
+bmp raw_press=332328 raw_temp=531936 temp_centi=2405 press_q24_8=26352753 press_pa=102940
+440 534 13366 -3747 -821 110 -39
+temp_centi=2550
+bmp raw_press=332332 raw_temp=531936 temp_centi=2405 press_q24_8=26352578 press_pa=102939
+432 552 13306 -3752 -822 105 -42
+temp_centi=2549
+bmp raw_press=332333 raw_temp=531936 temp_centi=2405 press_q24_8=26352534 press_pa=102939
+uptime_s=185 recover=34 bus_clear=31
+mpu: ok=10 nack=0 timeout=0 bus=0 other=0
+bmp: ok=10 nack=0 timeout=0 bus=0 other=0 comp_error=0
+  last mpu: 432 552 13306 -3752 -822 105 -42
+  last bmp: temp_centi=2405 press_pa=102939
+450 556 13326 -3755 -826 113 -43
+temp_centi=2548
+bmp raw_press=332333 raw_temp=531944 temp_centi=2405 press_q24_8=26352645 press_pa=102940
+410 524 13316 -3753 -820 110 -39
+temp_centi=2549
+bmp raw_press=332335 raw_temp=531944 temp_centi=2405 press_q24_8=26352556 press_pa=102939
+440 554 13312 -3752 -817 102 -36
+temp_centi=2549
+bmp raw_press=332342 raw_temp=531944 temp_centi=2405 press_q24_8=26352249 press_pa=102938
+436 538 13326 -3754 -823 110 -39
+temp_centi=2548
+bmp raw_press=332343 raw_temp=531944 temp_centi=2405 press_q24_8=26352204 press_pa=102938
+432 558 13316 -3753 -815 101 -38
+temp_centi=2549
+bmp raw_press=332344 raw_temp=531944 temp_centi=2405 press_q24_8=26352161 press_pa=102938
+438 548 13322 -3754 -832 129 -40
+temp_centi=2548
+bmp raw_press=332344 raw_temp=531936 temp_centi=2405 press_q24_8=26352050 press_pa=102937
+378 498 13334 -3750 -829 124 -46
+temp_centi=2550
+bmp raw_press=332343 raw_temp=531944 temp_centi=2405 press_q24_8=26352204 press_pa=102938
+464 604 13338 -3756 -825 111 -37
+temp_centi=2548
+bmp raw_press=332344 raw_temp=531944 temp_centi=2405 press_q24_8=26352161 press_pa=102938
+424 514 13308 -3753 -818 108 -37
+temp_centi=2549
+bmp raw_press=332341 raw_temp=531944 temp_centi=2405 press_q24_8=26352293 press_pa=102938
+390 534 13322 -3753 -810 94 -40
+temp_centi=2549
+bmp raw_press=332343 raw_temp=531944 temp_centi=2405 press_q24_8=26352204 press_pa=102938
+uptime_s=186 recover=34 bus_clear=31
+mpu: ok=10 nack=0 timeout=0 bus=0 other=0
+bmp: ok=10 nack=0 timeout=0 bus=0 other=0 comp_error=0
+  last mpu: 390 534 13322 -3753 -810 94 -40
+  last bmp: temp_centi=2405 press_pa=102938
+424 514 13336 -3754 -829 117 -40
+temp_centi=2548
+bmp raw_press=332343 raw_temp=531944 temp_centi=2405 press_q24_8=26352204 press_pa=102938
+406 528 13302 -3753 -819 100 -36
+temp_centi=2549
+bmp raw_press=332341 raw_temp=531936 temp_centi=2405 press_q24_8=26352182 press_pa=102938
+454 540 13308 -3754 -816 107 -37
+temp_centi=2548
+bmp raw_press=332339 raw_temp=531944 temp_centi=2405 press_q24_8=26352381 press_pa=102938
+372 518 13310 -3749 -821 110 -39
+temp_centi=2550
+bmp raw_press=332340 raw_temp=531936 temp_centi=2405 press_q24_8=26352226 press_pa=102938
+428 526 13338 -3750 -814 98 -39
+temp_centi=2550
+bmp raw_press=332342 raw_temp=531936 temp_centi=2405 press_q24_8=26352137 press_pa=102938
+430 552 13340 -3752 -816 107 -42
+temp_centi=2549
+bmp raw_press=332343 raw_temp=531936 temp_centi=2405 press_q24_8=26352094 press_pa=102937
+416 516 13320 -3754 -815 97 -33
+temp_centi=2548
+bmp raw_press=332340 raw_temp=531936 temp_centi=2405 press_q24_8=26352226 press_pa=102938
+414 566 13324 -3758 -817 102 -35
+temp_centi=2547
+bmp raw_press=332339 raw_temp=531936 temp_centi=2405 press_q24_8=26352269 press_pa=102938
+436 504 13332 -3750 -818 105 -39
+temp_centi=2550
+bmp raw_press=332339 raw_temp=531936 temp_centi=2405 press_q24_8=26352269 press_pa=102938
+418 556 13324 -3751 -810 99 -35
+temp_centi=2549
+bmp raw_press=332340 raw_temp=531936 temp_centi=2405 press_q24_8=26352226 press_pa=102938
+uptime_s=187 recover=34 bus_clear=31
+mpu: ok=10 nack=0 timeout=0 bus=0 other=0
+bmp: ok=10 nack=0 timeout=0 bus=0 other=0 comp_error=0
+  last mpu: 418 556 13324 -3751 -810 99 -35
+  last bmp: temp_centi=2405 press_pa=102938
+424 530 13342 -3755 -825 109 -38
+temp_centi=2548
+bmp raw_press=332343 raw_temp=531936 temp_centi=2405 press_q24_8=26352094 press_pa=102937
+392 484 13324 -3753 -818 102 -36
+temp_centi=2549
+bmp raw_press=332345 raw_temp=531936 temp_centi=2405 press_q24_8=26352005 press_pa=102937
+438 550 13336 -3753 -814 106 -39
+temp_centi=2549
+bmp raw_press=332343 raw_temp=531936 temp_centi=2405 press_q24_8=26352094 press_pa=102937
+408 530 13332 -3754 -803 88 -39
+temp_centi=2548
+bmp raw_press=332338 raw_temp=531928 temp_centi=2405 press_q24_8=26352202 press_pa=102938
+424 506 13338 -3752 -796 79 -41
+temp_centi=2549
+bmp raw_press=332334 raw_temp=531920 temp_centi=2405 press_q24_8=26352267 press_pa=102938
+426 560 13338 -3753 -807 86 -36
+temp_centi=2549
+bmp raw_press=332333 raw_temp=531920 temp_centi=2405 press_q24_8=26352312 press_pa=102938
+450 556 13328 -3752 -820 107 -38
+temp_centi=2549
+bmp raw_press=332334 raw_temp=531912 temp_centi=2404 press_q24_8=26352157 press_pa=102938
+410 542 13314 -3748 -812 96 -37
+temp_centi=2550
+bmp raw_press=332336 raw_temp=531912 temp_centi=2404 press_q24_8=26352068 press_pa=102937
+428 536 13336 -3749 -821 104 -38
+temp_centi=2550
+bmp raw_press=332334 raw_temp=531920 temp_centi=2405 press_q24_8=26352267 press_pa=102938
+422 534 13300 -3749 -817 105 -39
+temp_centi=2550
+bmp raw_press=332334 raw_temp=531920 temp_centi=2405 press_q24_8=26352267 press_pa=102938
+uptime_s=188 recover=34 bus_clear=31
+mpu: ok=10 nack=0 timeout=0 bus=0 other=0
+bmp: ok=10 nack=0 timeout=0 bus=0 other=0 comp_error=0
+  last mpu: 422 534 13300 -3749 -817 105 -39
+  last bmp: temp_centi=2405 press_pa=102938
+456 560 13318 -3752 -816 102 -43
+temp_centi=2549
+bmp raw_press=332333 raw_temp=531912 temp_centi=2404 press_q24_8=26352200 press_pa=102938
+416 552 13326 -3749 -822 112 -39
+temp_centi=2550
+bmp raw_press=332332 raw_temp=531912 temp_centi=2404 press_q24_8=26352245 press_pa=102938
+426 524 13338 -3754 -817 109 -36
+temp_centi=2548
+bmp raw_press=332330 raw_temp=531920 temp_centi=2405 press_q24_8=26352444 press_pa=102939
+452 524 13344 -3754 -830 120 -40
+temp_centi=2548
+bmp raw_press=332332 raw_temp=531920 temp_centi=2405 press_q24_8=26352355 press_pa=102938
+382 512 13318 -3756 -820 109 -28
+temp_centi=2548
+bmp raw_press=332332 raw_temp=531920 temp_centi=2405 press_q24_8=26352355 press_pa=102938
+414 534 13310 -3755 -819 113 -40
+temp_centi=2548
+bmp raw_press=332330 raw_temp=531920 temp_centi=2405 press_q24_8=26352444 press_pa=102939
+424 520 13290 -3756 -818 104 -37
+temp_centi=2548
+bmp raw_press=332327 raw_temp=531920 temp_centi=2405 press_q24_8=26352576 press_pa=102939
+434 572 13326 -3757 -813 100 -39
+temp_centi=2548
+bmp raw_press=332326 raw_temp=531920 temp_centi=2405 press_q24_8=26352619 press_pa=102939
+396 518 13288 -3756 -818 104 -40
+temp_centi=2548
+bmp raw_press=332327 raw_temp=531920 temp_centi=2405 press_q24_8=26352576 press_pa=102939
+412 532 13318 -3751 -816 100 -32
+temp_centi=2549
+bmp raw_press=332327 raw_temp=531920 temp_centi=2405 press_q24_8=26352576 press_pa=102939
+uptime_s=189 recover=34 bus_clear=31
+mpu: ok=10 nack=0 timeout=0 bus=0 other=0
+bmp: ok=10 nack=0 timeout=0 bus=0 other=0 comp_error=0
+  last mpu: 412 532 13318 -3751 -816 100 -32
+  last bmp: temp_centi=2405 press_pa=102939
+430 542 13326 -3754 -808 99 -36
+temp_centi=2548
+bmp raw_press=332327 raw_temp=531920 temp_centi=2405 press_q24_8=26352576 press_pa=102939
+452 538 13312 -3751 -804 84 -33
+temp_centi=2549
+bmp raw_press=332326 raw_temp=531920 temp_centi=2405 press_q24_8=26352619 press_pa=102939
+410 530 13334 -3753 -803 86 -36
+temp_centi=2549
+bmp raw_press=332332 raw_temp=531920 temp_centi=2405 press_q24_8=26352355 press_pa=102938
+404 538 13316 -3755 -800 74 -34
+temp_centi=2548
+bmp raw_press=332332 raw_temp=531920 temp_centi=2405 press_q24_8=26352355 press_pa=102938
+446 558 13318 -3758 -815 108 -38
+temp_centi=2547
+bmp raw_press=332330 raw_temp=531920 temp_centi=2405 press_q24_8=26352444 press_pa=102939
+412 542 13332 -3756 -810 93 -39
+temp_centi=2548
+bmp raw_press=332331 raw_temp=531920 temp_centi=2405 press_q24_8=26352399 press_pa=102939
+458 544 13330 -3756 -808 94 -39
+temp_centi=2548
+bmp raw_press=332331 raw_temp=531912 temp_centi=2404 press_q24_8=26352288 press_pa=102938
+420 536 13316 -3754 -822 107 -37
+temp_centi=2548
+bmp raw_press=332331 raw_temp=531912 temp_centi=2404 press_q24_8=26352288 press_pa=102938
+456 542 13330 -3755 -815 100 -35
+temp_centi=2548
+bmp raw_press=332330 raw_temp=531912 temp_centi=2404 press_q24_8=26352332 press_pa=102938
+438 548 13328 -3755 -823 110 -38
+temp_centi=2548
+bmp raw_press=332330 raw_temp=531920 temp_centi=2405 press_q24_8=26352444 press_pa=102939
+uptime_s=190 recover=34 bus_clear=31
+mpu: ok=10 nack=0 timeout=0 bus=0 other=0
+bmp: ok=10 nack=0 timeout=0 bus=0 other=0 comp_error=0
+  last mpu: 438 548 13328 -3755 -823 110 -38
+  last bmp: temp_centi=2405 press_pa=102939
+442 530 13326 -3756 -813 97 -41
+temp_centi=2548
+bmp raw_press=332327 raw_temp=531920 temp_centi=2405 press_q24_8=26352576 press_pa=102939
+452 570 13328 -3754 -825 119 -38
+temp_centi=2548
+bmp raw_press=332326 raw_temp=531912 temp_centi=2404 press_q24_8=26352509 press_pa=102939
+418 538 13308 -3754 -821 104 -27
+temp_centi=2548
+bmp raw_press=332325 raw_temp=531912 temp_centi=2404 press_q24_8=26352552 press_pa=102939
+454 568 13356 -3755 -832 125 -39
+temp_centi=2548
+bmp raw_press=332324 raw_temp=531920 temp_centi=2405 press_q24_8=26352707 press_pa=102940
+412 570 13334 -3756 -851 160 -46
+temp_centi=2548
+bmp raw_press=332325 raw_temp=531920 temp_centi=2405 press_q24_8=26352664 press_pa=102940
+442 538 13348 -3754 -825 109 -29
+temp_centi=2548
+bmp raw_press=332325 raw_temp=531912 temp_centi=2404 press_q24_8=26352552 press_pa=102939
+408 534 13316 -3756 -833 120 -35
+temp_centi=2548
+bmp raw_press=332324 raw_temp=531912 temp_centi=2404 press_q24_8=26352597 press_pa=102939
+386 492 13308 -3758 -825 114 -41
+temp_centi=2547
+bmp raw_press=332322 raw_temp=531912 temp_centi=2404 press_q24_8=26352684 press_pa=102940
+474 540 13346 -3757 -845 137 -39
+temp_centi=2548
+bmp raw_press=332321 raw_temp=531912 temp_centi=2404 press_q24_8=26352729 press_pa=102940
+360 520 13302 -3757 -833 124 -35
+temp_centi=2548
+bmp raw_press=332325 raw_temp=531912 temp_centi=2404 press_q24_8=26352552 press_pa=102939
+uptime_s=191 recover=34 bus_clear=31
+mpu: ok=10 nack=0 timeout=0 bus=0 other=0
+bmp: ok=10 nack=0 timeout=0 bus=0 other=0 comp_error=0
+  last mpu: 360 520 13302 -3757 -833 124 -35
+  last bmp: temp_centi=2404 press_pa=102939
+418 502 13328 -3755 -820 102 -42
+temp_centi=2548
+bmp raw_press=332329 raw_temp=531912 temp_centi=2404 press_q24_8=26352377 press_pa=102938
+340 520 13300 -3757 -830 118 -43
+temp_centi=2548
+bmp raw_press=332325 raw_temp=531912 temp_centi=2404 press_q24_8=26352552 press_pa=102939
+416 504 13322 -3754 -803 89 -37
+temp_centi=2548
+bmp raw_press=332328 raw_temp=531904 temp_centi=2404 press_q24_8=26352318 press_pa=102938
+388 534 13320 -3752 -823 105 -37
+temp_centi=2549
+bmp raw_press=332327 raw_temp=531912 temp_centi=2404 press_q24_8=26352464 press_pa=102939
+370 512 13330 -3758 -799 81 -31
+temp_centi=2547
+bmp raw_press=332325 raw_temp=531904 temp_centi=2404 press_q24_8=26352450 press_pa=102939
+482 524 13334 -3758 -820 110 -40
+temp_centi=2547
+bmp raw_press=332323 raw_temp=531896 temp_centi=2404 press_q24_8=26352427 press_pa=102939
+350 522 13296 -3758 -822 117 -39
+temp_centi=2547
+bmp raw_press=332323 raw_temp=531904 temp_centi=2404 press_q24_8=26352538 press_pa=102939
+422 524 13338 -3755 -813 97 -34
+temp_centi=2548
+bmp raw_press=332322 raw_temp=531896 temp_centi=2404 press_q24_8=26352471 press_pa=102939
+384 518 13326 -3754 -828 117 -38
+temp_centi=2548
+bmp raw_press=332319 raw_temp=531896 temp_centi=2404 press_q24_8=26352603 press_pa=102939
+376 528 13318 -3752 -810 96 -38
+temp_centi=2549
+bmp raw_press=332320 raw_temp=531896 temp_centi=2404 press_q24_8=26352558 press_pa=102939
+uptime_s=192 recover=34 bus_clear=31
+mpu: ok=10 nack=0 timeout=0 bus=0 other=0
+bmp: ok=10 nack=0 timeout=0 bus=0 other=0 comp_error=0
+  last mpu: 376 528 13318 -3752 -810 96 -38
+  last bmp: temp_centi=2404 press_pa=102939
+438 524 13330 -3755 -830 118 -40
+temp_centi=2548
+bmp raw_press=332321 raw_temp=531896 temp_centi=2404 press_q24_8=26352515 press_pa=102939
+376 486 13276 -3757 -819 105 -35
+temp_centi=2548
+bmp raw_press=332327 raw_temp=531896 temp_centi=2404 press_q24_8=26352251 press_pa=102938
+444 530 13316 -3754 -814 100 -40
+temp_centi=2548
+bmp raw_press=332328 raw_temp=531896 temp_centi=2404 press_q24_8=26352208 press_pa=102938
+360 508 13308 -3754 -825 117 -47
+temp_centi=2548
+bmp raw_press=332328 raw_temp=531896 temp_centi=2404 press_q24_8=26352208 press_pa=102938
+404 528 13332 -3755 -813 91 -36
+temp_centi=2548
+bmp raw_press=332324 raw_temp=531896 temp_centi=2404 press_q24_8=26352383 press_pa=102938
+440 534 13330 -3760 -830 125 -34
+temp_centi=2547
+bmp raw_press=332327 raw_temp=531896 temp_centi=2404 press_q24_8=26352251 press_pa=102938
+350 520 13322 -3754 -821 103 -17
+temp_centi=2548
+bmp raw_press=332327 raw_temp=531904 temp_centi=2404 press_q24_8=26352362 press_pa=102938
+402 524 13320 -3760 -822 108 -34
+temp_centi=2547
+bmp raw_press=332326 raw_temp=531896 temp_centi=2404 press_q24_8=26352295 press_pa=102938
+382 486 13340 -3756 -818 100 -37
+temp_centi=2548
+bmp raw_press=332328 raw_temp=531896 temp_centi=2404 press_q24_8=26352208 press_pa=102938
+396 486 13324 -3757 -814 101 -36
+temp_centi=2548
+bmp raw_press=332331 raw_temp=531896 temp_centi=2404 press_q24_8=26352074 press_pa=102937
+uptime_s=193 recover=34 bus_clear=31
+mpu: ok=10 nack=0 timeout=0 bus=0 other=0
+bmp: ok=10 nack=0 timeout=0 bus=0 other=0 comp_error=0
+  last mpu: 396 486 13324 -3757 -814 101 -36
+  last bmp: temp_centi=2404 press_pa=102937
+382 518 13330 -3761 -822 107 -34
+temp_centi=2546
+bmp raw_press=332328 raw_temp=531896 temp_centi=2404 press_q24_8=26352208 press_pa=102938
+420 534 13330 -3759 -814 102 -34
+temp_centi=2547
+bmp raw_press=332328 raw_temp=531896 temp_centi=2404 press_q24_8=26352208 press_pa=102938
+400 524 13322 -3758 -817 103 -38
+temp_centi=2547
+bmp raw_press=332326 raw_temp=531896 temp_centi=2404 press_q24_8=26352295 press_pa=102938
+372 516 13326 -3759 -814 108 -45
+temp_centi=2547
+bmp raw_press=332325 raw_temp=531888 temp_centi=2404 press_q24_8=26352228 press_pa=102938
+416 528 13354 -3757 -816 109 -38
+temp_centi=2548
+bmp raw_press=332322 raw_temp=531880 temp_centi=2403 press_q24_8=26352249 press_pa=102938
+386 538 13322 -3756 -821 103 -39
+temp_centi=2548
+bmp raw_press=332323 raw_temp=531880 temp_centi=2403 press_q24_8=26352204 press_pa=102938
+408 504 13336 -3757 -813 95 -35
+temp_centi=2548
+bmp raw_press=332324 raw_temp=531880 temp_centi=2403 press_q24_8=26352161 press_pa=102938
+382 498 13322 -3756 -824 109 -41
+temp_centi=2548
+bmp raw_press=332326 raw_temp=531888 temp_centi=2404 press_q24_8=26352184 press_pa=102938
+370 522 13350 -3754 -813 101 -39
+temp_centi=2548
+bmp raw_press=332322 raw_temp=531880 temp_centi=2403 press_q24_8=26352249 press_pa=102938
+416 526 13330 -3759 -816 108 -35
+temp_centi=2547
+bmp raw_press=332318 raw_temp=531880 temp_centi=2403 press_q24_8=26352424 press_pa=102939
+uptime_s=194 recover=34 bus_clear=31
+mpu: ok=10 nack=0 timeout=0 bus=0 other=0
+bmp: ok=10 nack=0 timeout=0 bus=0 other=0 comp_error=0
+  last mpu: 416 526 13330 -3759 -816 108 -35
+  last bmp: temp_centi=2403 press_pa=102939
+364 522 13332 -3759 -812 98 -34
+temp_centi=2547
+bmp raw_press=332319 raw_temp=531880 temp_centi=2403 press_q24_8=26352381 press_pa=102938
+374 522 13326 -3758 -816 103 -34
+temp_centi=2547
+bmp raw_press=332324 raw_temp=531880 temp_centi=2403 press_q24_8=26352161 press_pa=102938
+382 490 13332 -3757 -819 106 -37
+temp_centi=2548
+bmp raw_press=332325 raw_temp=531880 temp_centi=2403 press_q24_8=26352117 press_pa=102937
+426 514 13332 -3760 -814 100 -40
+temp_centi=2547
+bmp raw_press=332325 raw_temp=531880 temp_centi=2403 press_q24_8=26352117 press_pa=102937
+390 498 13322 -3759 -822 108 -37
+temp_centi=2547
+bmp raw_press=332327 raw_temp=531880 temp_centi=2403 press_q24_8=26352029 press_pa=102937
+394 488 13316 -3762 -813 101 -41
+temp_centi=2546
+bmp raw_press=332325 raw_temp=531880 temp_centi=2403 press_q24_8=26352117 press_pa=102937
+392 530 13312 -3760 -820 104 -37
+temp_centi=2547
+bmp raw_press=332327 raw_temp=531872 temp_centi=2403 press_q24_8=26351918 press_pa=102937
+372 522 13314 -3759 -814 100 -32
+temp_centi=2547
+bmp raw_press=332326 raw_temp=531872 temp_centi=2403 press_q24_8=26351962 press_pa=102937
+388 520 13304 -3761 -815 101 -36
+temp_centi=2546
+bmp raw_press=332325 raw_temp=531872 temp_centi=2403 press_q24_8=26352005 press_pa=102937
+388 510 13310 -3761 -819 106 -37
+temp_centi=2546
+bmp raw_press=332322 raw_temp=531864 temp_centi=2403 press_q24_8=26352027 press_pa=102937
+uptime_s=195 recover=34 bus_clear=31
+mpu: ok=10 nack=0 timeout=0 bus=0 other=0
+bmp: ok=10 nack=0 timeout=0 bus=0 other=0 comp_error=0
+  last mpu: 388 510 13310 -3761 -819 106 -37
+  last bmp: temp_centi=2403 press_pa=102937
+420 532 13340 -3762 -818 100 -38
+temp_centi=2546
+bmp raw_press=332323 raw_temp=531872 temp_centi=2403 press_q24_8=26352094 press_pa=102937
