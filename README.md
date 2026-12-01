@@ -4,7 +4,7 @@ Host side of the [STM32 telemetry node](https://github.com/maksim-pokhiliy/stm32
 
 ## Status
 
-Phase 2 starts here. The firmware shipped M6, the framed telemetry stream, on 1 Dec 2026. The requirements of the bridge and the dashboard are settled first, then M7 begins. There is no code here yet. The repo was opened on 27 Nov 2026 as the home of the byte streams recorded from the board during M6: [dumps/](dumps/).
+Phase 2 starts here: M7, the bridge, then M8, the dashboard. The firmware shipped M6, the framed telemetry stream, on 1 Dec 2026, and its M9 runs in parallel with this phase. There is no code here yet. The repo was opened on 27 Nov 2026 as the home of the byte streams recorded from the board during M6: [dumps/](dumps/).
 
 ## Roadmap
 
@@ -35,7 +35,7 @@ Decided for this repo on 1 Dec 2026, when phase 2 opened:
 
 - Authorship: AI writes the code of this repo, and the author reviews every change before it lands. The firmware is hand-written and stays that way. This side is web code, the stack the author already works in, and D-004 leaves its policy to this repo.
 - Language: TypeScript for the bridge and the dashboard alike, so the parser is one module that both of them use.
-- Process: work runs as initiatives and steps. Each piece of work is planned as an initiative under `initiatives/`, and its code lands one reviewed step at a time.
+- Process: work runs as initiatives and steps. Each piece of work is planned as an initiative. Its notes stay on the author's machine, out of this repo, and its code lands one reviewed step at a time.
 - Visibility: public, like the firmware repo. The frame spec is public there, and the dumps here are its fixtures. The author delegated this choice.
 - Broker: EMQX Cloud Serverless. The author delegated this choice too.
   - The free quota is 1,000,000 session minutes, 1 GB of traffic and 1,000,000 rule actions a month.
@@ -44,4 +44,18 @@ Decided for this repo on 1 Dec 2026, when phase 2 opened:
   - HiveMQ Cloud Serverless, the other free managed broker, takes no new clusters and is retired on 31 Dec 2026.
   - Traffic is the limit to design for. The payload stays the binary frame, and a recorded session plays from the static site without the broker (D-005).
 
-Not decided yet: the framework and the hosting of the dashboard, the charting and UI libraries, the topic layout and the payload envelope, and the licence. The requirements round of phase 2 settles them.
+The requirements round of 1 Dec 2026 settled the rest:
+
+- a public demo without auth;
+- a static single-page app on Vite, React and TypeScript;
+- a Turborepo monorepo;
+- uPlot for the charts;
+- Radix and Tailwind for the UI;
+- Vercel for the hosting;
+- the MIT licence.
+
+Two questions are still open: the topic layout with the payload envelope, and whether the attitude of the board is drawn as an indicator or as a 3D model.
+
+## License
+
+MIT
