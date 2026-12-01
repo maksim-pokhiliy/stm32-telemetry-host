@@ -1,6 +1,6 @@
 # Dumps of the firmware's M6
 
-Recorded from 27 Nov 2026, while the frame format was being built. One row per file; the rules are in [../README.md](../README.md). The five captures of the reconnection experiment have a folder and a table of their own, [stream-reconnect/](stream-reconnect/README.md).
+Recorded from 27 Nov 2026, while the frame format was being built. One row per file; the rules are in [../README.md](../README.md). The five captures of the reconnection experiment have a folder and a table of their own, [stream-reconnect/](stream-reconnect/README.md), and so do the ten captures of the sensor experiments of 1 Dec, [step17/](step17/README.md).
 
 | File | Recorded | Firmware commit | How | Size and SHA-256 | What happened, in order |
 |---|---|---|---|---|---|
@@ -143,6 +143,25 @@ Five of the seven captures with frames have a break near the start, at byte 512 
 | `diag-uart-fail.bin` | no break; 27.7 s of a run | two boot lines, then 12.6 s of frames; the board was under gdb for part of the 117 s of the capture |
 
 In `d013-boot-recovery.bin` the older bytes are the exact continuation of `d013-bmp-reset.bin`, which had ended about four minutes earlier with frame 101; this file begins with the frames 102 to 110. The older bytes of `d013-normal.bin` belong to the run of `d013-boot-recovery.bin`, 189.4 s after its last frame, by the sequence numbers and the time fields. `diag-sda.bin` holds 85.4 s of board time, 48.6 s before its reset and 36.8 s after it, in a capture of 40 s, so at least 45 s of it is older than the capture, with no break to mark the boundary. No buffer layer and no cause is assigned. The table and this reading are the reviewer's, from the frames, the file times and the shell history.
+
+### 1 Dec, evening: the ten captures of `step17/`
+
+The ten captures of [step17/](step17/README.md) were recorded between 20:54 and 21:34 with `timeout` and `cat`; the shell history shows no `stty` call that evening, and it misses at least two of that evening's commands. Each begins with older bytes, 261 to 512 of them, and each then holds about as much of the live stream as its time limit.
+
+| File | Older bytes at the start | Then |
+|---|---|---|
+| `accel-pos1.bin` | 512: 10 SAMPLE frames, one DIAG and 4 bytes of the next, from an earlier run of the board | the run of the folder, 9.9 s of frames |
+| `accel-pos2.bin` | 296: 6 frames and 20 bytes of the next, the continuation of `accel-pos1.bin` | a jump of 26.2 s, then 9.9 s of frames |
+| `accel-pos3.bin` | 296: 6 frames and 20 bytes of the next, the continuation of `accel-pos2.bin` | a jump of 64.5 s, then 9.9 s of frames |
+| `accel-pos4.bin` | 269: the end of a frame, 5 frames and 20 bytes of the next | a jump of 33.0 s, then 9.9 s of frames |
+| `accel-pos5.bin` | 296: 5 SAMPLE frames, one DIAG and 18 bytes of the next, the continuation of `accel-pos4.bin` | a jump of 34.7 s, then 9.9 s of frames |
+| `accel-pos6.bin` | 296: 5 SAMPLE frames, one DIAG and 18 bytes of the next, the continuation of `accel-pos5.bin` | a jump of 29.4 s, then 9.9 s of frames |
+| `gyro-rot1.bin` | 507: 10 SAMPLE frames and one DIAG, the last frame with no delimiter | a jump of 70.1 s into the middle of a frame, then 4.8 s of frames |
+| `gyro-rot2.bin` | 261: 4 SAMPLE frames, one DIAG and 29 bytes of the next | a jump of 41.2 s, then 4.9 s of frames |
+| `gyro-rot3.bin` | 276: 6 frames, the continuation of `gyro-rot2.bin` | a jump of 16.0 s at a frame boundary, then 4.9 s of frames |
+| `gyro-rot4-x.bin` | 276: 4 SAMPLE frames, one DIAG and 44 bytes of the next, the continuation of `gyro-rot3.bin` | a jump of 1962.5 s, then 4.9 s of frames |
+
+The jump is the board time from the last whole older frame to the first whole frame of the live stream, and the frames after it are counted from that frame to the end of the file. In six files the older bytes run on from the byte after the end of the capture before. In `accel-pos4.bin`, `gyro-rot1.bin` and `gyro-rot2.bin` the first 27, 46 and 14 bytes after the end of the capture before are in neither file. In `gyro-rot4-x.bin` the older bytes were sent 32.7 min before the rest of the file, when the first recording of `gyro-rot3.bin` ended. The 512 bytes of `accel-pos1.bin` come from a run of the board that had ended before the run of the folder began: in the run of the folder their frame 650 was sent about 23 s after that capture ended. In nine files the older bytes and the first frame of the live stream form one candidate that a receiver discards as oversized; in `gyro-rot3.bin` the break falls between two whole frames. No buffer layer and no cause is assigned. The table and this reading are the reviewer's, from the frames, the file times and the shell history; the inspection handed over by the author found the same breaks and the same discarded candidates.
 
 ### What the evidence rests on and what it means
 
