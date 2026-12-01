@@ -35,7 +35,7 @@ Decided for this repo on 1 Dec 2026, when phase 2 opened:
 
 - Authorship: AI writes the code of this repo, and the author reviews every change before it lands. The firmware is hand-written and stays that way. This side is web code, the stack the author already works in, and D-004 leaves its policy to this repo.
 - Language: TypeScript for the bridge and the dashboard alike, so the parser is one module that both of them use.
-- Process: work runs as initiatives and steps. Each piece of work is planned as an initiative. Its notes stay on the author's machine, out of this repo, and its code lands one reviewed step at a time.
+- Process: work runs as initiatives and steps. Each piece of work is planned as an initiative. Its notes are kept private, out of this repo, and its code lands one reviewed step at a time.
 - Visibility: public, like the firmware repo. The frame spec is public there, and the dumps here are its fixtures. The author delegated this choice.
 - Broker: EMQX Cloud Serverless. The author delegated this choice too.
   - The free quota is 1,000,000 session minutes, 1 GB of traffic and 1,000,000 rule actions a month.

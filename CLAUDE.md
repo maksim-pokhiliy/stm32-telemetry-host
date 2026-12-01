@@ -8,13 +8,13 @@ The host side of the STM32 telemetry node: a bridge from the board's UART frames
 
 ## State
 
-Opened on 27 Nov 2026 as the home for the dumps recorded during the firmware's M6. M6 shipped on 1 Dec 2026, so phase 2 opens here. Phase 2, which is M7 and M8, runs as the initiative `initiatives/phase-2/`. Read its `state.md` first, then `charter.md` and `decisions.md`. Big work runs as initiatives, see `initiatives/README.md`, and the active one is named in `initiatives/ACTIVE`. The folder is local: git ignores it, because this repo is public. The repo is public on GitHub as `maksim-pokhiliy/stm32-telemetry-host`. It has no code yet.
+Opened on 27 Nov 2026 as the home for the dumps recorded during the firmware's M6. M6 shipped on 1 Dec 2026, so phase 2 opens here. Phase 2, which is M7 and M8, runs as the initiative `initiatives/phase-2/`. Read its `state.md` first, then `charter.md` and `decisions.md`. Big work runs as initiatives, see `initiatives/README.md`, and the active one is named in `initiatives/ACTIVE`. The folder is private: this repo is public, and git ignores it. The repo is public on GitHub as `maksim-pokhiliy/stm32-telemetry-host`. It has no code yet.
 
 ## Rules
 
 - AI writes the code here, and the author reviews every change before it lands. This is the author's decision of 1 Dec 2026; D-004 leaves the policy to this repo. Work runs as initiatives and steps under `initiatives/`. Code lands only as a step of an initiative.
 - TypeScript for the bridge and the dashboard. The parser is one module that both of them use.
-- `initiatives/` stays out of this repo. The repo is public, and the plans, the decisions with the author's words and the step prompts stay on the author's machine. The folder is a git repository of its own, with a private remote. When a skill says to commit an initiative file, commit and push it there with `git -C initiatives`. Never commit it here, and never force-add it with `git add -f`. Never run `git clean -x` or `git clean -X` here, because either one deletes that folder.
+- `initiatives/` stays out of this repo. The repo is public, and the plans, the decisions with the author's words and the step prompts stay private. The folder is a git repository of its own, with a private remote. When a skill says to commit an initiative file, commit and push it there with `git -C initiatives`. Never commit it here, and never force-add it with `git add -f`. Never run `git clean -ffdx` or `git clean -ffdX` here: with a doubled `-f` they delete that folder, while a single `-f` skips it as a nested repository.
 - The frame format is specified in the firmware repo, and the spec is the contract. The parser is written from the spec and tested on the dumps, never from the firmware sources: a gap in the spec is reported to the author as a gap, not filled by reading the firmware.
 - The firmware repo is hand-written by the author. Nothing is written into it from here.
 - Dumps are raw and are never edited. The rules are in `dumps/README.md`.
