@@ -8,16 +8,19 @@ The host side of the STM32 telemetry node: a bridge from the board's UART frames
 
 ## State
 
-Opened on 27 Nov 2026 as the home for the dumps recorded during the firmware's M6. No code, no stack, no remote. M7, the frame parser and the serial-to-MQTT bridge, starts after M6 ships and on the author's word, not before: phase N+1 is discussed after phase N ships.
+Opened on 27 Nov 2026 as the home for the dumps recorded during the firmware's M6. M6 shipped on 1 Dec 2026, so phase 2 opens here. The requirements round for the bridge and the dashboard comes first, then M7, the frame parser and the serial-to-MQTT bridge. The repo is public on GitHub as `maksim-pokhiliy/stm32-telemetry-host`. It has no code yet.
 
 ## Rules
 
-- How the code of this repo is authored is not decided. D-004 leaves the AI policy of the host repo to be decided here, and the author has not decided it. Until they do, write no code and no scaffolding here; ask.
+- AI writes the code here, and the author reviews every change before it lands. This is the author's decision of 1 Dec 2026; D-004 leaves the policy to this repo. Work runs as initiatives and steps under `initiatives/`. Code lands only as a step of an initiative, and none before the requirements round has settled what that step builds.
+- TypeScript for the bridge and the dashboard. The parser is one module that both of them use.
 - The frame format is specified in the firmware repo, and the spec is the contract. The parser is written from the spec and tested on the dumps, never from the firmware sources: a gap in the spec is reported to the author as a gap, not filled by reading the firmware.
 - The firmware repo is hand-written by the author. Nothing is written into it from here.
 - Dumps are raw and are never edited. The rules are in `dumps/README.md`.
 - Inherited from D-003 and D-005: phase 2 is the bridge, the plots and the replay, with no auth, no database and no servers of the author's own. The bridge publishes to a managed MQTT broker and holds the only publishing credentials, the browser subscribes over WebSockets as a read-only user, a retained message carries the last frame, and the dashboard is replay first.
-- Not decided: the language and the framework, the broker, the hosting, the licence, the remote and its visibility.
+- The broker is EMQX Cloud Serverless; the reasons are in README. It accepts only TLS, MQTT on 8883 and WebSockets on 8084. Per-user rules allow or deny publishing and subscribing by topic. Its free quota includes 1 GB of traffic a month, and that is the budget to design for.
+- Credentials never enter the repo. The bridge reads its publishing credentials from its environment. The browser's read-only user ships with the static site and is public by design, so its rules must deny every publish.
+- Not decided: the framework and the hosting of the dashboard, the charting and UI libraries, the topic layout and the payload envelope, the licence.
 
 ## Git
 
