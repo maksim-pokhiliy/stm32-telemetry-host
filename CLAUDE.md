@@ -8,7 +8,7 @@ The host side of the STM32 telemetry node: a bridge from the board's UART frames
 
 ## State
 
-Opened on 27 Nov 2026 as the home for the dumps recorded during the firmware's M6. M6 shipped on 1 Dec 2026, so phase 2 opens here. Phase 2, which is M7 and M8, runs as the initiative `initiatives/phase-2/`. Read its `state.md` first, then `charter.md` and `decisions.md`. Big work runs as initiatives, see `initiatives/README.md`, and the active one is named in `initiatives/ACTIVE`. The folder is private: this repo is public, and git ignores it. The repo is public on GitHub as `maksim-pokhiliy/stm32-telemetry-host`. Step 2 put the monorepo and its checks in place; the two applications are bare until steps 3 to 13 fill them.
+Opened on 27 Nov 2026 as the home for the dumps recorded during the firmware's M6. M6 shipped on 1 Dec 2026, so phase 2 opens here. Phase 2, which is M7 and M8, runs as the initiative `initiatives/phase-2/`. Read its `state.md` first, then `charter.md` and `decisions.md`. Big work runs as initiatives, see `initiatives/README.md`, and the active one is named in `initiatives/ACTIVE`. The folder is private: this repo is public, and git ignores it. The repo is public on GitHub as `maksim-pokhiliy/stm32-telemetry-host`. Step 2 put the monorepo and its checks in place, and step 3 the parser of the board's frames, `packages/protocol`; the two applications are bare until steps 6 to 13 fill them.
 
 ## Rules
 
