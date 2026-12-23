@@ -8,12 +8,15 @@ The host side of the STM32 telemetry node: a bridge from the board's UART frames
 
 ## State
 
-Opened on 27 Nov 2026 as the home for the dumps recorded during the firmware's M6. M6 shipped on 1 Dec 2026, so phase 2 opens here. Phase 2, which is M7 and M8, runs as the initiative `initiatives/phase-2/`. Read its `state.md` first, then `charter.md` and `decisions.md`. Big work runs as initiatives, see `initiatives/README.md`, and the active one is named in `initiatives/ACTIVE`. The folder is private: this repo is public, and git ignores it. The repo is public on GitHub as `maksim-pokhiliy/stm32-telemetry-host`. It has no code yet.
+Opened on 27 Nov 2026 as the home for the dumps recorded during the firmware's M6. M6 shipped on 1 Dec 2026, so phase 2 opens here. Phase 2, which is M7 and M8, runs as the initiative `initiatives/phase-2/`. Read its `state.md` first, then `charter.md` and `decisions.md`. Big work runs as initiatives, see `initiatives/README.md`, and the active one is named in `initiatives/ACTIVE`. The folder is private: this repo is public, and git ignores it. The repo is public on GitHub as `maksim-pokhiliy/stm32-telemetry-host`. Step 2 put the monorepo and its checks in place; the two applications are bare until steps 3 to 13 fill them.
 
 ## Rules
 
 - AI writes the code here, and the author reviews every change before it lands. This is the author's decision of 1 Dec 2026; D-004 leaves the policy to this repo. Work runs as initiatives and steps under `initiatives/`. Code lands only as a step of an initiative.
 - TypeScript for the bridge and the dashboard. The parser is one module that both of them use.
+- `pnpm verify` runs every check, and CI runs the same command. A version lives in the catalog of `pnpm-workspace.yaml`, exact, and enters it with the change that first uses it.
+- The bridge runs from its source, `node src/main.ts`, so its TypeScript holds only syntax that Node can strip.
+- Nothing deploys to Vercel by itself, by the author's decision of 23 Dec 2026: the project has no Git link, and a deploy is `pnpm deploy:preview` or `pnpm deploy:production`, run by hand.
 - `initiatives/` stays out of this repo. The repo is public, and the plans, the decisions with the author's words and the step prompts stay private. The folder is a git repository of its own, with a private remote. When a skill says to commit an initiative file, commit it there with `git -C initiatives`; the push to its remote takes the author's go-ahead, like every push and every pull request here (shared rules 1.11). Never commit it here, and never force-add it with `git add -f`. Never run `git clean -ffdx` or `git clean -ffdX` here: with a doubled `-f` they delete that folder, while a single `-f` skips it as a nested repository.
 - The frame format is specified in the firmware repo, and the spec is the contract. The parser is written from the spec and tested on the dumps, never from the firmware sources: a gap in the spec is reported to the author as a gap, not filled by reading the firmware.
 - The firmware repo is hand-written by the author. Nothing is written into it from here.

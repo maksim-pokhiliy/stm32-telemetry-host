@@ -4,7 +4,7 @@ Host side of the [STM32 telemetry node](https://github.com/maksim-pokhiliy/stm32
 
 ## Status
 
-Phase 2 starts here: M7, the bridge, then M8, the dashboard. The firmware shipped M6, the framed telemetry stream, on 1 Dec 2026, and its M9 runs in parallel with this phase. There is no code here yet. The repo was opened on 27 Nov 2026 as the home of the byte streams recorded from the board during M6: [dumps/](dumps/).
+Phase 2 starts here: M7, the bridge, then M8, the dashboard. The firmware shipped M6, the framed telemetry stream, on 1 Dec 2026, and its M9 runs in parallel with this phase. The monorepo and its checks are in place, and the two applications are still bare: the parser comes next, then the bridge. The repo was opened on 27 Nov 2026 as the home of the byte streams recorded from the board during M6: [dumps/](dumps/).
 
 ## Roadmap
 
@@ -51,10 +51,28 @@ The requirements round of 1 Dec 2026 settled the rest:
 - a Turborepo monorepo;
 - uPlot for the charts;
 - Radix and Tailwind for the UI;
-- Vercel for the hosting;
+- Vercel for the hosting, deployed by hand from the command line;
 - the MIT licence.
 
 Two questions are still open: the topic layout with the payload envelope, and whether the attitude of the board is drawn as an indicator or as a 3D model.
+
+## Development
+
+The repo is a pnpm and Turborepo workspace on Node 24:
+
+- `apps/bridge`: the bridge, a Node program that runs from its TypeScript source;
+- `apps/dashboard`: the dashboard, a static site built by Vite;
+- `packages/eslint-config` and `packages/typescript-config`: the shared configuration.
+
+```sh
+pnpm install
+pnpm browser:install
+pnpm verify
+```
+
+`browser:install` downloads the headless Chromium that the dashboard's tests run in. `verify` runs every check of the code, and CI runs the same command on every pull request. `pnpm dev` serves the dashboard, and `pnpm --filter bridge start` runs the bridge.
+
+Nothing deploys by itself. `pnpm deploy:preview` and `pnpm deploy:production` build the dashboard on this machine and upload only the result. They need the Vercel CLI, and a checkout linked once with `vercel link`.
 
 ## License
 

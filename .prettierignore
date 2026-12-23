@@ -1,0 +1,10 @@
+node_modules
+.turbo
+.vercel
+.vitest
+.claude
+coverage
+dist
+dumps
+initiatives
+pnpm-lock.yaml

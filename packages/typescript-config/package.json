@@ -1,0 +1,11 @@
+{
+  "name": "@telemetry/typescript-config",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./base.json": "./base.json",
+    "./browser.json": "./browser.json",
+    "./node.json": "./node.json"
+  }
+}

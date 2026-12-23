@@ -1,0 +1,20 @@
+module.exports = {
+  plugins: [
+    require.resolve("prettier-plugin-sort-json"),
+    require.resolve("prettier-plugin-tailwindcss"),
+  ],
+  arrowParens: "always",
+  bracketSameLine: false,
+  bracketSpacing: true,
+  endOfLine: "lf",
+  jsonRecursiveSort: true,
+  jsxSingleQuote: false,
+  printWidth: 100,
+  proseWrap: "preserve",
+  semi: true,
+  singleQuote: false,
+  tabWidth: 2,
+  tailwindStylesheet: "./apps/dashboard/src/styles.css",
+  trailingComma: "all",
+  useTabs: false,
+};
