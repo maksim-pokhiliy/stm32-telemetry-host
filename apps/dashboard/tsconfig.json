@@ -1,0 +1,4 @@
+{
+  "extends": "@telemetry/typescript-config/browser.json",
+  "include": ["src/**/*.ts", "src/**/*.tsx"]
+}
