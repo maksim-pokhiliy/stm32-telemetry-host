@@ -11,6 +11,7 @@ const THE_PLACES_A_PROJECT_READS = [
   /^apps\/bridge\/src\/.+\.test\.ts$/,
   /^apps\/dashboard\/src\/.+\.test\.tsx?$/,
   /^packages\/eslint-config\/.+\.test\.js$/,
+  /^packages\/protocol\/test\/.+\.test\.ts$/,
   /^scripts\/.+\.test\.mjs$/,
 ];
 
