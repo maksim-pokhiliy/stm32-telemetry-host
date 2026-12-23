@@ -63,6 +63,12 @@ describe("the guard of the long-lived branches", () => {
     expect(said).toContain("deletes main");
   });
 
+  it("reads the remote ref after a local ref that holds a space", () => {
+    const push = aPush("HEAD^{/fix the port}", A_COMMIT, "refs/heads/main", ANOTHER_COMMIT);
+
+    expect(theRunOf(push).code).toBe(REFUSED);
+  });
+
   it("refuses the whole push when one of several refs is a long-lived branch", () => {
     const push =
       aPush("refs/heads/feat/bridge", A_COMMIT, "refs/heads/feat/bridge", NO_COMMIT) +

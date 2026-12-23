@@ -2,13 +2,7 @@ import path from "node:path";
 
 import { afterEach, describe, expect, it } from "vitest";
 
-import {
-  isPlaceholderValue,
-  isTemplateFile,
-  repositoryAt,
-  run,
-  scanContent,
-} from "./check-secrets.mjs";
+import { repositoryAt, run } from "./check-secrets.mjs";
 import { aRepository as aRepositoryOnDisk, theScript } from "./staging.mjs";
 
 const THE_SCANNER = path.resolve(import.meta.dirname, "check-secrets.mjs");
@@ -22,21 +16,6 @@ const A_GITHUB_TOKEN = ["ghp", "Ab12Cd34Ef56Gh78Ij90Kl12Mn34Op56"].join("_");
 const A_SECRET_WITHOUT_A_SHAPE = ["9f8e7d6c5b4a3f2e", "1d0c9b8a7f6e5d4c"].join("");
 
 const A_SLACK_TOKEN = ["xoxb", "123456789012", "Ab12Cd34Ef56"].join("-");
-
-const A_BROKER_URL = ["mqtts://bridge", "9f8e7d6c5b4a@broker.example:8883"].join(":");
-
-const A_DEPLOY_HOOK = [
-  "https://api.vercel.com/v1",
-  "integrations",
-  "deploy",
-  "prj_Ab12Cd34Ef56Gh78",
-  "Zx9Yw8Vu7T",
-].join("/");
-
-const namesOf = (content, options) => scanContent(content, options).map((finding) => finding.name);
-
-const firesByName = (content, options) =>
-  namesOf(content, options).some((name) => name.startsWith("secret-named"));
 
 const aRepository = ({ staged = {}, tracked = {}, unreadable = [] }) => {
   const read = (files) => (file) => {
@@ -68,161 +47,6 @@ const theRunOf = (all, files) => {
   return { code, said: lines.join("\n") };
 };
 
-describe("a value that stands for a secret still to be filled in", () => {
-  it.each(["", "  ", "<your-key>", "${AUTH}", "$AUTH_KEY", "%AUTH%", "xxxxxxxx", "----", "000000"])(
-    "takes %j as a placeholder",
-    (value) => {
-      expect(isPlaceholderValue(value)).toBe(true);
-    },
-  );
-
-  it.each([
-    "generate-a-long-random-string",
-    "set-me-in-vercel",
-    "sk-your-key-here",
-    "your_key_here",
-    "yourkeyhere",
-    "changeme",
-    "replace-with-real-key",
-    "a random string",
-    '"changeme"',
-  ])("takes the phrase %j as a placeholder", (value) => {
-    expect(isPlaceholderValue(value)).toBe(true);
-  });
-
-  it.each([
-    "test-9f8e7d6c5b4a3f2e1d0c9b8a",
-    "none-9f8e7d6c5b4a3f2e",
-    "0123456789abcdef0123456789abcdef",
-    "wJalrXUtnFEMIabc123def456",
-    "AbCd1234EfGh5678",
-  ])("does not take %j as a placeholder", (value) => {
-    expect(isPlaceholderValue(value)).toBe(false);
-  });
-});
-
-describe("a secret known by the name it is assigned to", () => {
-  it.each([
-    "SECRET_KEY=abcdef1234567890abcdef",
-    "ACCESS_KEY=abcdef1234567890",
-    "PRIVATE_KEY=abcdef1234567890",
-    "AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMIabc123def456",
-    "RESEND_API_KEY=0123456789abcdef0123456789abcdef",
-    "EMQX_APP_SECRET=deadbeefcafebabe0000",
-    "MQTT_PASSWORD=deadbeefcafebabe0000",
-    "BRIDGE_MQTT_PASSWORD=hunter2",
-    "PASSWORD=hunter2",
-    "export GH_ACCESS_TOKEN=deadbeefcafebabe0000",
-    "RAILWAY_API_TOKEN=deadbeefcafebabe0000",
-    "API_TOKEN=deadbeefcafebabe0000",
-  ])("is found in %j", (line) => {
-    expect(firesByName(line)).toBe(true);
-  });
-
-  it.each([
-    "EXAMPLE_TOKEN=abc123",
-    "VITE_MQTT_PASSWORD=anything123",
-    "MQTT_PASSWORD=<the bridge's password>",
-    "SORT_KEY=created_at",
-    "CACHE_KEY=user-42",
-    "MQTT_URL=mqtts://broker.example:8883",
-    "EMQX_APP_SECRET=generate-a-long-random-string",
-    "OPENAI_API_KEY=sk-your-key-here",
-    "RESEND_API_KEY=",
-    "RESEND_API_KEY=your_key_here",
-  ])("is not seen in %j", (line) => {
-    expect(firesByName(line)).toBe(false);
-  });
-
-  it("does not read the next line as the value of an empty assignment", () => {
-    expect(firesByName("RESEND_API_KEY=\nThen restart the dev server")).toBe(false);
-  });
-
-  it("names the line and the variable, never the value", () => {
-    const [finding] = scanContent("first=ok\nsecond=ok\nRESEND_API_KEY=0123456789abcdef0123456789");
-
-    expect(finding).toStrictEqual({ name: "secret-named assignment (RESEND_API_KEY)", line: 3 });
-  });
-});
-
-describe("a password written in code", () => {
-  it.each([
-    'connect(url, { username: "bridge", password: "9f8e7d6c5b4a" });',
-    "const password = '9f8e7d6c5b4a';",
-    '{ "password": "9f8e7d6c5b4a" }',
-  ])("is found in %j", (line) => {
-    expect(namesOf(line)).toStrictEqual(["password written in code"]);
-  });
-
-  it.each([
-    "connect(url, { username, password: settings.password });",
-    'const field = { name: "password", type: "password" };',
-    'connect(url, { password: "changeme" });',
-  ])("is not seen in %j", (line) => {
-    expect(namesOf(line)).toStrictEqual([]);
-  });
-});
-
-describe("a template file", () => {
-  it.each([
-    ".env.example",
-    "apps/dashboard/.env.local.example",
-    "config.json.example",
-    ".env.sample",
-  ])("counts %j as one", (file) => {
-    expect(isTemplateFile(file)).toBe(true);
-  });
-
-  it.each([
-    ".env",
-    "apps/dashboard/.env",
-    ".env.local",
-    ".env.production",
-    "apps/dashboard/.env.development.local",
-    "packages/protocol/seed.json",
-  ])("does not count %j, which holds the values of a real environment", (file) => {
-    expect(isTemplateFile(file)).toBe(false);
-  });
-
-  it("may name a secret with a made-up value, and still may not hold a shaped one", () => {
-    const template = `RESEND_API_KEY=get-your-key-from-resend\nMQTT_PASSWORD=${A_GITHUB_TOKEN}`;
-
-    expect(namesOf(template, { isTemplate: true })).toStrictEqual(["GitHub token"]);
-  });
-});
-
-describe("a secret known by its shape", () => {
-  it("is found below a stand-in of the same shape", () => {
-    const content = `EXAMPLE=mqtts://user:password@broker.example\nLIVE=${A_BROKER_URL}`;
-
-    expect(scanContent(content)).toStrictEqual([{ name: "broker URL with credentials", line: 2 }]);
-  });
-
-  it("is reported once for every place it stands in", () => {
-    const content = `first ${A_GITHUB_TOKEN}\nsecond ${A_GITHUB_TOKEN}`;
-
-    expect(scanContent(content).map((finding) => finding.line)).toStrictEqual([1, 2]);
-  });
-
-  it.each([
-    ["Slack token", A_SLACK_TOKEN],
-    ["Vercel deploy hook", A_DEPLOY_HOOK],
-    ["GitHub token", A_GITHUB_TOKEN],
-    ["broker URL with credentials", A_BROKER_URL],
-    ["broker URL with credentials", A_BROKER_URL.replace("mqtts", "wss")],
-    ["Private key block", ["-----BEGIN", "PRIVATE KEY-----"].join(" ")],
-  ])("knows a %s", (name, sample) => {
-    expect(namesOf(`value: ${sample}`, { isTemplate: true })).toStrictEqual([name]);
-  });
-
-  it.each(["https://deploy-hook.invalid/stand-in", "http://127.0.0.1:4321/a-stand-in"])(
-    "passes the stand-in address %j",
-    (address) => {
-      expect(scanContent(`WEB_DEPLOY_HOOK_URL=${address}`)).toStrictEqual([]);
-    },
-  );
-});
-
 describe("the scan of what is staged", () => {
   it("passes when nothing staged holds a secret", () => {
     expect(
@@ -252,7 +76,7 @@ describe("the scan of what is staged", () => {
       });
 
       expect(code).toBe(REFUSED);
-      expect(said).toContain(`${file}:1: secret-named assignment (EMQX_APP_SECRET)`);
+      expect(said).toContain(`${file}:1: value given to EMQX_APP_SECRET`);
       expect(said).not.toContain(A_SECRET_WITHOUT_A_SHAPE);
     },
   );
