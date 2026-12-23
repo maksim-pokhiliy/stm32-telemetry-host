@@ -16,6 +16,7 @@ export default defineConfig({
     ...(process.env.CI ? {} : { maxWorkers: THE_WORKERS_A_SHARED_MACHINE_AFFORDS }),
     projects: [
       "apps/*/vitest.config.ts",
+      "apps/*/vitest.node.config.ts",
       "packages/*/vitest.config.ts",
       "scripts/vitest.config.ts",
     ],

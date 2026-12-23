@@ -2,7 +2,7 @@ import path from "node:path";
 
 import { afterEach, describe, expect, it } from "vitest";
 
-import { breachesOf, readWorkspace } from "./catalog.mjs";
+import { breachesOf, readWorkspace, THE_FAMILIES_THAT_MOVE_TOGETHER } from "./catalog.mjs";
 import { aDirectory } from "./staging.mjs";
 
 const THE_REPOSITORY = path.resolve(import.meta.dirname, "..");
@@ -39,7 +39,7 @@ describe("the discipline of the catalog: sound entries", () => {
     expect(breachesWith({})).toStrictEqual([]);
   });
 
-  it.each(["^19.3.1", "~19.3.1", "19.x", "latest", ">=19", "19.3"])(
+  it.each(["^19.3.1", "~19.3.1", "19.x", "latest", ">=19", "19.3", "19.3.1 - 20.0.0"])(
     "refuses %j as a version in the catalog",
     (version) => {
       const breaches = breachesWith({ catalog: { zod: version } });
@@ -94,6 +94,16 @@ describe("the discipline of the catalog: dependency contracts", () => {
 
     expect(breaches).toHaveLength(1);
     expect(breaches[0]).toContain("react 19.3.1, react-dom 19.3.0");
+  });
+
+  it.each(THE_FAMILIES_THAT_MOVE_TOGETHER)("holds %s and %s to one version", (first, second) => {
+    const breaches = breachesOf({
+      catalog: { [first]: "4.1.0", [second]: "4.2.0" },
+      manifests: [aManifest({ dependencies: { [first]: "catalog:", [second]: "catalog:" } })],
+    });
+
+    expect(breaches).toHaveLength(1);
+    expect(breaches[0]).toContain("one version");
   });
 
   it("does not ask a family for the members the catalog does not hold yet", () => {

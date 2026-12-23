@@ -62,6 +62,12 @@ ruleTester.run("no-comments", noComments, {
       errors: [{ messageId: "comment", line: 1 }],
     },
     {
+      name: "a type expectation that does not open the comment, in a file that may hold one",
+      code: '// see @ts-expect-error a third kind\nconst kind: Kind = "third";',
+      options: WHERE_TYPE_EXPECTATIONS_ARE_ALLOWED,
+      errors: [{ messageId: "comment", line: 1 }],
+    },
+    {
       name: "a directive that would silence another rule",
       code: "// eslint-disable-next-line no-console\nconsole.log(30);",
       errors: [{ messageId: "comment", line: 1 }],
