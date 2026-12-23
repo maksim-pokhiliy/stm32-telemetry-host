@@ -1,0 +1,22 @@
+{
+  "name": "@telemetry/protocol",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit && tsc --noEmit -p test",
+    "lint": "eslint -c eslint.config.mjs . --max-warnings 0",
+    "lint:fix": "eslint -c eslint.config.mjs . --fix --max-warnings 0"
+  },
+  "devDependencies": {
+    "@telemetry/eslint-config": "workspace:*",
+    "@telemetry/typescript-config": "workspace:*",
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
