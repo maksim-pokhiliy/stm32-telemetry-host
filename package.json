@@ -1,0 +1,46 @@
+{
+  "name": "stm32-telemetry-host",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=24.15 <25"
+  },
+  "scripts": {
+    "browser:install": "pnpm --filter dashboard exec playwright install chromium --only-shell --no-remove",
+    "build": "turbo run build",
+    "check-types": "turbo run check-types",
+    "clean": "node scripts/clean.mjs",
+    "dep:check": "depcruise --config .dependency-cruiser.cjs --no-progress --output-type err apps packages scripts '*.{js,mjs,cjs,ts,mts,cts}'",
+    "deploy:preview": "vercel build --yes && vercel deploy --prebuilt",
+    "deploy:production": "vercel build --prod --yes && vercel deploy --prebuilt --prod",
+    "dev": "turbo run dev",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "turbo run lint && pnpm lint:root",
+    "lint:fix": "turbo run lint:fix && pnpm lint:root --fix",
+    "lint:root": "eslint -c eslint.config.mjs . --max-warnings 0",
+    "prepare": "lefthook install",
+    "secrets": "node scripts/check-secrets.mjs --all",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest",
+    "verify": "pnpm secrets && pnpm check-types && pnpm lint && pnpm dep:check && pnpm format:check && pnpm test:coverage && pnpm build"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "catalog:",
+    "@commitlint/config-conventional": "catalog:",
+    "@telemetry/eslint-config": "workspace:*",
+    "@vitest/coverage-v8": "catalog:",
+    "dependency-cruiser": "catalog:",
+    "eslint": "catalog:",
+    "lefthook": "catalog:",
+    "prettier": "catalog:",
+    "prettier-plugin-sort-json": "catalog:",
+    "prettier-plugin-tailwindcss": "catalog:",
+    "turbo": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "yaml": "catalog:"
+  }
+}
