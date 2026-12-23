@@ -17,11 +17,17 @@ interface CommonFields {
   readonly bytes: Uint8Array<ArrayBuffer>;
 }
 
-export type SampleFrame = CommonFields & { readonly type: "SAMPLE" } & SampleBody;
+type TypedSample = { readonly type: "SAMPLE" } & SampleBody;
 
-export type DiagFrame = CommonFields & { readonly type: "DIAG" } & DiagBody;
+type TypedDiag = { readonly type: "DIAG" } & DiagBody;
 
-export type CalibFrame = CommonFields & { readonly type: "CALIB" } & CalibBody;
+type TypedCalib = { readonly type: "CALIB" } & CalibBody;
+
+export type SampleFrame = CommonFields & TypedSample;
+
+export type DiagFrame = CommonFields & TypedDiag;
+
+export type CalibFrame = CommonFields & TypedCalib;
 
 export type Frame = SampleFrame | DiagFrame | CalibFrame;
 
@@ -34,14 +40,9 @@ export type FrameVerdict =
         "oversized" | "too-short" | "crc-mismatch" | "wrong-length" | "field-constraint";
     };
 
-type TypedBody =
-  | ({ readonly type: "SAMPLE" } & SampleBody)
-  | ({ readonly type: "DIAG" } & DiagBody)
-  | ({ readonly type: "CALIB" } & CalibBody);
-
 interface KnownType {
   readonly length: number;
-  readonly read: (view: DataView) => TypedBody | undefined;
+  readonly read: (view: DataView) => TypedSample | TypedDiag | TypedCalib | undefined;
 }
 
 const THE_KNOWN_TYPES: ReadonlyMap<number, KnownType> = new Map<number, KnownType>([

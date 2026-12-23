@@ -22,7 +22,7 @@ describe("the decoding of a COBS segment", () => {
     expect(decodeCobs(Uint8Array.of(0x01))).toStrictEqual(new Uint8Array());
   });
 
-  it("knows no code byte 0xFF, whatever the length of the segment", () => {
+  it("knows no code byte 0xFF in a segment of up to 47 bytes", () => {
     const theLengthsDecoded = Array.from(
       { length: THE_LONGEST_SEGMENT },
       (_, index) => index + 1,

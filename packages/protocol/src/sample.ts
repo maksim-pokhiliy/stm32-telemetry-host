@@ -59,21 +59,21 @@ function readMpu(view: DataView): ValidMpu | MpuWithoutMeasurement | undefined {
   const mpuStatus = sensorStatusOf(view.getUint8(14));
   const mpuTimeMs = view.getUint32(6, true);
 
-  if (mpuStatus === "VALID") {
-    return {
-      mpuStatus,
-      mpuTimeMs,
-      accelX: view.getInt16(15, true),
-      accelY: view.getInt16(17, true),
-      accelZ: view.getInt16(19, true),
-      mpuTempCenti: view.getInt16(21, true),
-      gyroX: view.getInt16(23, true),
-      gyroY: view.getInt16(25, true),
-      gyroZ: view.getInt16(27, true),
-    };
+  if (mpuStatus !== "VALID") {
+    return mpuStatus && isZeroed(view, THE_MPU_MEASUREMENT) ? { mpuStatus, mpuTimeMs } : undefined;
   }
 
-  return mpuStatus && isZeroed(view, THE_MPU_MEASUREMENT) ? { mpuStatus, mpuTimeMs } : undefined;
+  return {
+    mpuStatus,
+    mpuTimeMs,
+    accelX: view.getInt16(15, true),
+    accelY: view.getInt16(17, true),
+    accelZ: view.getInt16(19, true),
+    mpuTempCenti: view.getInt16(21, true),
+    gyroX: view.getInt16(23, true),
+    gyroY: view.getInt16(25, true),
+    gyroZ: view.getInt16(27, true),
+  };
 }
 
 function readBmp(view: DataView): ValidBmp | BmpWithoutMeasurement | undefined {
