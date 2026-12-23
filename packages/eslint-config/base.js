@@ -40,10 +40,7 @@ export const rules = [
     },
     settings: {
       "import-x/resolver": {
-        typescript: {
-          noWarnOnMultipleProjects: true,
-          project: ["apps/*/tsconfig.json", "packages/*/tsconfig.json"],
-        },
+        typescript: true,
         node: true,
       },
     },
@@ -141,6 +138,7 @@ export const ignored = {
     "node_modules/**",
     ".turbo/**",
     ".vercel/**",
+    ".vitest/**",
     "coverage/**",
     "dumps/**",
     "initiatives/**",

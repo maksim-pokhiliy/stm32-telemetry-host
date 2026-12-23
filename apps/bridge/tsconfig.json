@@ -1,4 +1,4 @@
 {
   "extends": "@telemetry/typescript-config/node.json",
-  "include": ["src/**/*.ts"]
+  "include": ["*.config.ts", "src/**/*.ts"]
 }

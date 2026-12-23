@@ -26,27 +26,10 @@ export const aDirectory = (files = {}) => {
 export const aRepository = (files = {}) => {
   const directory = aDirectory(files);
   const git = (...args) => execFileSync("git", args, { cwd: directory.root, encoding: "utf8" });
-  const commit = (subject) => {
-    git("add", "--all");
-    git(
-      "-c",
-      "user.name=rail",
-      "-c",
-      "user.email=rail@telemetry.invalid",
-      "-c",
-      "commit.gpgsign=false",
-      "commit",
-      "--quiet",
-      "--message",
-      subject,
-    );
-
-    return git("rev-parse", "HEAD").trim();
-  };
 
   git("init", "--quiet");
 
-  return { ...directory, git, commit };
+  return { ...directory, git };
 };
 
 export const theScript = (script, { cwd, args = [], stdin = "" }) => {

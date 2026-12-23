@@ -1,17 +1,15 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 
 import { parse } from "yaml";
+
+import { THE_FIELDS_THAT_INSTALL, theMembersOf } from "./members.mjs";
 
 const AN_EXACT_VERSION = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 
 const FROM_THE_CATALOG = "catalog:";
 
 const FROM_THE_WORKSPACE = "workspace:*";
-
-const THE_FIELDS_THAT_INSTALL = ["dependencies", "devDependencies", "optionalDependencies"];
-
-const EVERY_PACKAGE_OF_A_DIRECTORY = /\/\*$/;
 
 export const THE_FAMILIES_THAT_MOVE_TOGETHER = [
   ["react", "react-dom"],
@@ -85,36 +83,15 @@ export const breachesOf = ({ catalog, manifests }) => [
   ...entriesNobodyUses({ catalog, manifests }),
 ];
 
-const read = (file) => readFileSync(file, "utf8");
+const readManifest = (root, file) => ({
+  file,
+  manifest: JSON.parse(readFileSync(path.join(root, file), "utf8")),
+});
 
-const manifestsUnder = (root, pattern) => {
-  const directory = pattern.replace(EVERY_PACKAGE_OF_A_DIRECTORY, "");
-
-  return readdirSync(path.join(root, directory), { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => path.posix.join(directory, entry.name, "package.json"))
-    .filter((file) => existsSync(path.join(root, file)));
-};
-
-export const readWorkspace = (root) => {
-  const workspace = parse(read(path.join(root, "pnpm-workspace.yaml")));
-  const unread = workspace.packages.filter(
-    (pattern) => !EVERY_PACKAGE_OF_A_DIRECTORY.test(pattern),
-  );
-
-  if (unread.length > 0) {
-    throw new Error(
-      `pnpm-workspace.yaml lists ${unread.join(", ")}: the catalog check reads patterns of the form "directory/*" only, so teach it this one before adding it`,
-    );
-  }
-
-  const files = [
+export const readWorkspace = (root) => ({
+  catalog: parse(readFileSync(path.join(root, "pnpm-workspace.yaml"), "utf8")).catalog,
+  manifests: [
     "package.json",
-    ...workspace.packages.flatMap((pattern) => manifestsUnder(root, pattern)),
-  ];
-
-  return {
-    catalog: workspace.catalog,
-    manifests: files.map((file) => ({ file, manifest: JSON.parse(read(path.join(root, file))) })),
-  };
-};
+    ...theMembersOf(root).map(({ directory }) => `${directory}/package.json`),
+  ].map((file) => readManifest(root, file)),
+});

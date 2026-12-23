@@ -9,7 +9,7 @@ const THE_MANIFEST = "package.json";
 
 const EVERY_DIRECTORY_OF_ONE_PARENT = /^(?<parent>[^!*?[\]{}()]+)\/\*$/;
 
-const THE_FIELDS_THAT_INSTALL = ["dependencies", "devDependencies", "optionalDependencies"];
+export const THE_FIELDS_THAT_INSTALL = ["dependencies", "devDependencies", "optionalDependencies"];
 
 export function theMemberParentsOf(root) {
   const file = path.join(root, THE_WORKSPACE_FILE);

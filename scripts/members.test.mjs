@@ -1,4 +1,5 @@
-import { resolve } from "node:path";
+import { existsSync, globSync } from "node:fs";
+import { join, resolve } from "node:path";
 
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -147,6 +148,22 @@ describe("the members of this repository", () => {
     );
     expect(members.map(({ directory }) => directory)).toContain("packages/typescript-config");
     expect(linted).not.toContain("packages/typescript-config");
+  });
+
+  it("lints every member that holds code, and type-checks every one with a tsconfig", () => {
+    const holdsCode = (directory) =>
+      globSync("**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}", {
+        cwd: join(THE_REPOSITORY, directory),
+        exclude: ["**/node_modules/**", "dist/**"],
+      }).length > 0;
+    const scriptsMissing = theMembersOf(THE_REPOSITORY).flatMap(({ directory, scripts }) => [
+      ...(holdsCode(directory) && !scripts.lint ? [`${directory}: lint`] : []),
+      ...(existsSync(join(THE_REPOSITORY, directory, "tsconfig.json")) && !scripts["check-types"]
+        ? [`${directory}: check-types`]
+        : []),
+    ]);
+
+    expect(scriptsMissing).toStrictEqual([]);
   });
 
   it("holds no member inside another member's directory", () => {

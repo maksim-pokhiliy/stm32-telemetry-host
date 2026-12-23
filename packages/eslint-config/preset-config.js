@@ -2,9 +2,9 @@ import { ESLint } from "eslint";
 
 const OFF = 0;
 
-export const configFor = (preset, file, memberDirectory = import.meta.dirname) =>
+export const configFor = (preset, file) =>
   new ESLint({
-    cwd: memberDirectory,
+    cwd: import.meta.dirname,
     overrideConfigFile: true,
     overrideConfig: preset,
   }).calculateConfigForFile(file);

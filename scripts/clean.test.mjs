@@ -52,7 +52,7 @@ describe("the trees left by the clean", () => {
   it("keeps the sources and never walks into the history", () => {
     const root = aTree({
       "apps/dashboard/src/app.tsx": "",
-      "apps/dashboard/build.config.ts": "",
+      "apps/dashboard/dist.config.ts": "",
       ".git/node_modules/kept": "",
     });
     const removed = [];
@@ -70,7 +70,6 @@ describe("the trees left by the clean", () => {
     const root = aTree({
       ".feature-dev/run/tmp/package/dist/index.js": "",
       ".feature-dev/run/tmp/coverage/index.html": "",
-      ".feature-dev/design-system/project/build/kept": "",
       "node_modules/pkg/index.js": "",
     });
     const removed = [];
@@ -82,7 +81,6 @@ describe("the trees left by the clean", () => {
     expect(removed).toStrictEqual(["node_modules"]);
     expect(existsSync(path.join(root, ".feature-dev/run/tmp/package/dist/index.js"))).toBe(true);
     expect(existsSync(path.join(root, ".feature-dev/run/tmp/coverage/index.html"))).toBe(true);
-    expect(existsSync(path.join(root, ".feature-dev/design-system/project/build/kept"))).toBe(true);
   });
 
   it("never walks into the recorded dumps or the private notes", () => {

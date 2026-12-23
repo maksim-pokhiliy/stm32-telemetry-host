@@ -70,9 +70,9 @@ pnpm browser:install
 pnpm verify
 ```
 
-`browser:install` downloads the headless Chromium that the dashboard's tests run in. `verify` runs every check, and CI runs the same command on every pull request. `pnpm dev` serves the dashboard, and `pnpm --filter bridge start` runs the bridge.
+`browser:install` downloads the headless Chromium that the dashboard's tests run in. `verify` runs every check of the code, and CI runs the same command on every pull request. `pnpm dev` serves the dashboard, and `pnpm --filter bridge start` runs the bridge.
 
-Nothing deploys by itself. `pnpm deploy:preview` and `pnpm deploy:production` build the dashboard on this machine and upload only the result.
+Nothing deploys by itself. `pnpm deploy:preview` and `pnpm deploy:production` build the dashboard on this machine and upload only the result. They need the Vercel CLI, and a checkout linked once with `vercel link`.
 
 ## License
 

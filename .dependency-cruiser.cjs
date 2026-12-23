@@ -21,15 +21,15 @@ module.exports = {
       to: { path: "^apps/" },
     },
     {
-      name: "applications-stay-in-the-workspace",
+      name: "members-stay-in-the-workspace",
       severity: "error",
       comment:
-        "An application reads its own files, the packages and installed modules, never a script or another application.",
-      from: { path: "^apps/([^/]+)/" },
+        "An application or a package reads its own files, the packages and installed modules, never a script or another application.",
+      from: { path: "^((?:apps|packages)/[^/]+)/" },
       to: {
         couldNotResolve: false,
         dependencyTypesNot: ["core"],
-        pathNot: ["^apps/$1/", "^packages/", "(^|/)node_modules/"],
+        pathNot: ["^$1/", "^packages/", "(^|/)node_modules/"],
       },
     },
     {
@@ -45,6 +45,14 @@ module.exports = {
       severity: "error",
       from: { path: "^(apps|packages)/", pathNot: [A_LINT_CONFIG, "^packages/eslint-config/"] },
       to: { path: "^packages/eslint-config/" },
+    },
+    {
+      name: "dependencies-are-declared",
+      severity: "error",
+      comment:
+        "A module takes only what its own package.json lists, so a dependency of the root never reaches a member by accident.",
+      from: {},
+      to: { dependencyTypes: ["npm-no-pkg", "npm-unknown"] },
     },
     {
       name: "tests-are-not-imported",

@@ -24,6 +24,7 @@ const members = theMembersOf(THE_REPOSITORY)
   .map(({ directory }) => directory)
   .filter((member) => existsSync(join(THE_REPOSITORY, member, "tsconfig.json")));
 const THE_LIBRARY = new Map();
+const THE_TIME_A_COLD_COMPILER_TAKES_IN_MS = 30_000;
 
 const theLanguageOf = (languageVersionOrOptions) =>
   typeof languageVersionOrOptions === "object"
@@ -67,42 +68,46 @@ describe("the syntax Node strips", () => {
     expect(members).not.toHaveLength(0);
   });
 
-  it.each(members)("refuses an enum and a parameter property under %s/tsconfig.json", (member) => {
-    const directory = join(THE_REPOSITORY, member);
-    const configPath = join(directory, "tsconfig.json");
-    const { config, error } = ts.readConfigFile(configPath, ts.sys.readFile);
+  it.each(members)(
+    "refuses an enum and a parameter property under %s/tsconfig.json",
+    (member) => {
+      const directory = join(THE_REPOSITORY, member);
+      const configPath = join(directory, "tsconfig.json");
+      const { config, error } = ts.readConfigFile(configPath, ts.sys.readFile);
 
-    expect(error).toBeUndefined();
-    const { errors, options } = ts.parseJsonConfigFileContent(
-      config,
-      ts.sys,
-      directory,
-      { noEmit: true },
-      configPath,
-    );
+      expect(error).toBeUndefined();
+      const { errors, options } = ts.parseJsonConfigFileContent(
+        config,
+        ts.sys,
+        directory,
+        { noEmit: true },
+        configPath,
+      );
 
-    expect(errors).toStrictEqual([]);
-    expect.soft(options.erasableSyntaxOnly).toBe(true);
-    const samplePath = join(tree.root, "sample.mts");
-    const program = ts.createProgram({
-      rootNames: [samplePath],
-      options,
-      host: aHostThatKeepsTheLibrary(options, samplePath),
-    });
-    const sample = program.getSourceFile(samplePath);
+      expect(errors).toStrictEqual([]);
+      expect.soft(options.erasableSyntaxOnly).toBe(true);
+      const samplePath = join(tree.root, "sample.mts");
+      const program = ts.createProgram({
+        rootNames: [samplePath],
+        options,
+        host: aHostThatKeepsTheLibrary(options, samplePath),
+      });
+      const sample = program.getSourceFile(samplePath);
 
-    expect(sample).toBeDefined();
-    const diagnostics = [
-      ...program.getSyntacticDiagnostics(sample),
-      ...program.getSemanticDiagnostics(sample),
-    ].map(({ code, start }) => ({
-      code,
-      line: sample.getLineAndCharacterOfPosition(start).line + 1,
-    }));
+      expect(sample).toBeDefined();
+      const diagnostics = [
+        ...program.getSyntacticDiagnostics(sample),
+        ...program.getSemanticDiagnostics(sample),
+      ].map(({ code, start }) => ({
+        code,
+        line: sample.getLineAndCharacterOfPosition(start).line + 1,
+      }));
 
-    expect(diagnostics).toStrictEqual([
-      { code: 1294, line: 1 },
-      { code: 1294, line: 6 },
-    ]);
-  });
+      expect(diagnostics).toStrictEqual([
+        { code: 1294, line: 1 },
+        { code: 1294, line: 6 },
+      ]);
+    },
+    THE_TIME_A_COLD_COMPILER_TAKES_IN_MS,
+  );
 });

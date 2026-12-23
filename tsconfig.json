@@ -1,0 +1,7 @@
+{
+  "compilerOptions": {
+    "allowJs": true
+  },
+  "extends": "@telemetry/typescript-config/node.json",
+  "include": ["*.config.ts", "scripts/*.config.ts", "packages/*/*.config.ts"]
+}
