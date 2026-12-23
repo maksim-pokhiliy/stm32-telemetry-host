@@ -1,6 +1,18 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
 
-import { type SampleFrame } from "../src/index.ts";
+import {
+  type CalibFrame,
+  type Candidate,
+  type createFrameReceiver,
+  type DiagFrame,
+  type Frame,
+  type FrameReceiver,
+  type FrameVerdict,
+  type readFrame,
+  type SampleFrame,
+  type SensorStatus,
+  type UnfinishedTail,
+} from "../src/index.ts";
 
 type AlwaysReadable =
   | "type"
@@ -113,5 +125,116 @@ describe("the type of a SAMPLE", () => {
 
     // @ts-expect-error a status other than VALID comes with no measurement
     expect(sample.accelX).toBeUndefined();
+  });
+});
+
+type ReasonOf<Result, Outcome> =
+  Extract<Result, { outcome: Outcome }> extends {
+    reason: infer Reason;
+  }
+    ? Reason
+    : never;
+
+const THE_FLAGS = [0, 1] as const satisfies readonly DiagFrame["mpuReady"][];
+
+const THE_SKIPPED = ["unsupported-version", "unknown-type"] as const;
+
+const THE_REJECTED = [
+  "oversized",
+  "too-short",
+  "crc-mismatch",
+  "wrong-length",
+  "field-constraint",
+] as const;
+
+const THE_STATUSES = [
+  "VALID",
+  "NOT_READY",
+  "INVALID_DATA",
+  "NACK_ADDR",
+  "NACK_DATA",
+  "TIMEOUT",
+  "BUS_ERROR",
+  "OTHER_ERROR",
+] as const;
+
+describe("the type of a frame", () => {
+  it("is one of three, told apart by its type", () => {
+    const sample: Frame = aSampleWithNoMeasurement();
+
+    expectTypeOf<Frame>().toEqualTypeOf<SampleFrame | DiagFrame | CalibFrame>();
+    expectTypeOf<SampleFrame["type"]>().toEqualTypeOf<"SAMPLE">();
+    expectTypeOf<DiagFrame["type"]>().toEqualTypeOf<"DIAG">();
+    expectTypeOf<CalibFrame["type"]>().toEqualTypeOf<"CALIB">();
+    expect(sample.type).toBe("SAMPLE");
+  });
+
+  it("holds each readiness flag of a DIAG as 0 or 1", () => {
+    expectTypeOf<DiagFrame["mpuReady"]>().toEqualTypeOf<(typeof THE_FLAGS)[number]>();
+    expectTypeOf<DiagFrame["bmpReady"]>().toEqualTypeOf<(typeof THE_FLAGS)[number]>();
+    expect(THE_FLAGS).toStrictEqual([0, 1]);
+  });
+
+  it("holds the status of a sensor as one of the eight names", () => {
+    expectTypeOf<SensorStatus>().toEqualTypeOf<(typeof THE_STATUSES)[number]>();
+    expectTypeOf<SampleFrame["mpuStatus"]>().toEqualTypeOf<SensorStatus>();
+    expectTypeOf<SampleFrame["bmpStatus"]>().toEqualTypeOf<SensorStatus>();
+    expect(THE_STATUSES).toHaveLength(8);
+  });
+
+  it("holds its bytes as a plain Uint8Array on an ArrayBuffer of its own", () => {
+    const { bytes } = aSampleWithNoMeasurement();
+
+    expectTypeOf<SampleFrame["bytes"]>().toEqualTypeOf<Uint8Array<ArrayBuffer>>();
+    expectTypeOf<DiagFrame["bytes"]>().toEqualTypeOf<Uint8Array<ArrayBuffer>>();
+    expectTypeOf<CalibFrame["bytes"]>().toEqualTypeOf<Uint8Array<ArrayBuffer>>();
+    expect(bytes.buffer).toBeInstanceOf(ArrayBuffer);
+  });
+
+  it("lets no field be written", () => {
+    const sample = aSampleWithNoMeasurement();
+
+    Object.freeze(sample);
+
+    expectTypeOf<SampleFrame>().branded.toEqualTypeOf<Readonly<SampleFrame>>();
+    expectTypeOf<DiagFrame>().branded.toEqualTypeOf<Readonly<DiagFrame>>();
+    expectTypeOf<CalibFrame>().branded.toEqualTypeOf<Readonly<CalibFrame>>();
+    expect(() => {
+      // @ts-expect-error a field of a frame is read-only
+      sample.seq = 8;
+    }).toThrow(TypeError);
+  });
+});
+
+describe("the type of a result", () => {
+  it("names the reasons of the entry for decoded frames, and malformed COBS is none of them", () => {
+    expectTypeOf<ReturnType<typeof readFrame>>().toEqualTypeOf<FrameVerdict>();
+    expectTypeOf<FrameVerdict["outcome"]>().toEqualTypeOf<"accepted" | "skipped" | "rejected">();
+    expectTypeOf<keyof FrameVerdict>().toEqualTypeOf<"outcome">();
+    expectTypeOf<ReasonOf<FrameVerdict, "skipped">>().toEqualTypeOf<(typeof THE_SKIPPED)[number]>();
+    expectTypeOf<ReasonOf<FrameVerdict, "rejected">>().toEqualTypeOf<
+      (typeof THE_REJECTED)[number]
+    >();
+    expect([...THE_SKIPPED, ...THE_REJECTED]).not.toContain("malformed-cobs");
+  });
+
+  it("adds malformed COBS, as rejected, and a place to the candidate of a stream", () => {
+    expectTypeOf<Candidate["outcome"]>().toEqualTypeOf<FrameVerdict["outcome"]>();
+    expectTypeOf<keyof Candidate>().toEqualTypeOf<"outcome" | "offset" | "length">();
+    expectTypeOf<ReasonOf<Candidate, "skipped">>().toEqualTypeOf<(typeof THE_SKIPPED)[number]>();
+    expectTypeOf<ReasonOf<Candidate, "rejected">>().toEqualTypeOf<
+      (typeof THE_REJECTED)[number] | "malformed-cobs"
+    >();
+    expect(THE_REJECTED).toHaveLength(5);
+  });
+
+  it("is a list of candidates from a push, and at most one tail from an end", () => {
+    const tail: UnfinishedTail = { outcome: "unfinished", offset: 0, length: 1 };
+
+    expectTypeOf<ReturnType<typeof createFrameReceiver>>().toEqualTypeOf<FrameReceiver>();
+    expectTypeOf<ReturnType<FrameReceiver["push"]>>().toEqualTypeOf<readonly Candidate[]>();
+    expectTypeOf<ReturnType<FrameReceiver["end"]>>().toEqualTypeOf<UnfinishedTail | undefined>();
+    expectTypeOf<keyof UnfinishedTail>().toEqualTypeOf<"outcome" | "offset" | "length">();
+    expect(tail.outcome).toBe("unfinished");
   });
 });

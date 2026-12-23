@@ -29,7 +29,33 @@ describe("a receiver of the stream", () => {
     expect(createFrameReceiver().end()).toBeUndefined();
   });
 
+  it("starts clean after an end that found nothing left", () => {
+    const { push, end } = createFrameReceiver();
+
+    push(sample);
+
+    expect(end()).toBeUndefined();
+    expect(push(diag)).toMatchObject([
+      { outcome: "accepted", offset: 0, length: 47, frame: { type: "DIAG" } },
+    ]);
+  });
+
+  it("counts the bytes of a stream beyond 65,535", () => {
+    const { push, end } = createFrameReceiver();
+
+    expect(
+      push(
+        joined(new Uint8Array(70_000).fill(0x41), Uint8Array.of(0), sample, diag.subarray(0, 5)),
+      ),
+    ).toMatchObject([
+      { outcome: "rejected", reason: "oversized", offset: 0, length: 70_000 },
+      { outcome: "accepted", offset: 70_001, length: 45, frame: { type: "SAMPLE" } },
+    ]);
+    expect(end()).toStrictEqual({ outcome: "unfinished", offset: 70_047, length: 5 });
+  });
+
   it.each([
+    { left: "a single byte", bytes: Uint8Array.of(0x41) },
     { left: "a cut frame", bytes: sample.subarray(0, 20) },
     { left: "a whole frame that lacks only its zero", bytes: sample.subarray(0, -1) },
     { left: "more than a candidate may hold", bytes: new Uint8Array(60).fill(0x41) },
@@ -39,11 +65,11 @@ describe("a receiver of the stream", () => {
     push(joined(diag, bytes));
 
     expect(end()).toStrictEqual({ outcome: "unfinished", offset: 48, length: bytes.length });
-    expect(end()).toBeUndefined();
     expect(push(joined(sample, bytes))).toMatchObject([
       { outcome: "accepted", offset: 0, length: 45, frame: { type: "SAMPLE" } },
     ]);
     expect(end()).toStrictEqual({ outcome: "unfinished", offset: 46, length: bytes.length });
+    expect(end()).toBeUndefined();
   });
 
   it("shares nothing with another receiver", () => {

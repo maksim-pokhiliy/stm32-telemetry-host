@@ -7,6 +7,8 @@ import {
   EVERY_100_MS,
 } from "./expectation.ts";
 
+const EVERY_TENTH_LONGER = { everyTenth: [120, 124], others: 100 } as const;
+
 export const THE_RECOVERY_DUMPS: Readonly<Record<string, DumpExpectation>> = {
   "d013-sda-recovery.bin": aDump({}, { tail: anUnfinishedTail(0, 34172) }),
   "d013-bmp-reset.bin": aDump(
@@ -30,13 +32,14 @@ export const THE_RECOVERY_DUMPS: Readonly<Record<string, DumpExpectation>> = {
         {
           sequence: [1, 10],
           bmpStatus: "NOT_READY",
-          firstMpuTimeMs: 262 + 96,
+          intervalBeforeMs: 96,
           intervalsMs: EVERY_100_MS,
         },
         {
           ...BOTH_VALID,
           sequence: [11, 101],
           firstMpuTimeMs: 1361,
+          intervalBeforeMs: 103,
           lastMpuTimeMs: 10358,
           intervalsMs: { first: 97, others: 100 },
         },
@@ -66,18 +69,27 @@ export const THE_RECOVERY_DUMPS: Readonly<Record<string, DumpExpectation>> = {
           sequence: [2455, 2515],
           firstMpuTimeMs: 245829,
           lastMpuTimeMs: 251953,
+          intervalsMs: EVERY_TENTH_LONGER,
         },
-        { ...BOTH_NOT_READY, sequence: [0, 98], firstMpuTimeMs: 149 },
+        {
+          ...BOTH_NOT_READY,
+          sequence: [0, 98],
+          firstMpuTimeMs: 149,
+          intervalsMs: EVERY_TENTH_LONGER,
+        },
         {
           sequence: [99, 108],
           mpuStatus: "NOT_READY",
           bmpStatus: "VALID",
           firstBmpTimeMs: 10293,
+          intervalBeforeMs: 154,
+          intervalsMs: { first: 98, others: 100 },
         },
         {
           ...BOTH_VALID,
           sequence: [109, 205],
           firstMpuTimeMs: 11322,
+          intervalBeforeMs: 133,
           lastMpuTimeMs: 20922,
           intervalsMs: EVERY_100_MS,
           bmpLagMs: 2,
@@ -121,7 +133,12 @@ export const THE_RECOVERY_DUMPS: Readonly<Record<string, DumpExpectation>> = {
     {
       samples: [
         { sequence: [371, 381], firstMpuTimeMs: 37358, lastMpuTimeMs: 38358 },
-        { ...BOTH_VALID, sequence: [502, 575], firstMpuTimeMs: 50458, bmpLagMs: 2 },
+        {
+          ...BOTH_VALID,
+          sequence: [502, 575],
+          firstMpuTimeMs: 50458,
+          bmpLagMs: 2,
+        },
         {
           sequence: [576, 576],
           mpuStatus: "BUS_ERROR",

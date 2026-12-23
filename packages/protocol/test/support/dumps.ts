@@ -29,9 +29,11 @@ export const theDumpFiles: readonly string[] = globSync("**/*.bin", { cwd: THE_D
   .map((file) => file.split(path.sep).join("/"))
   .toSorted();
 
-export const theDumpFilesWithFrames: readonly string[] = theDumpFiles.filter(
-  (file) => theExpectations.get(file)?.samples.length !== 0,
-);
+export const theDumpFilesWithFrames: readonly string[] = theDumpFiles.filter((file) => {
+  const { SAMPLE, DIAG, CALIB } = theExpectations.get(file)?.accepted ?? {};
+
+  return SAMPLE !== 0 || DIAG !== 0 || CALIB !== 0;
+});
 
 export const theBytesOf = (file: string): Uint8Array => readFileSync(path.join(THE_DUMPS, file));
 

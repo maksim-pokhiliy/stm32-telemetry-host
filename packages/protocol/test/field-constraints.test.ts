@@ -9,8 +9,9 @@ import {
   THE_REFERENCE_CALIB,
   THE_REFERENCE_DIAG,
   THE_REFERENCE_SAMPLE,
+  withByte,
 } from "./support/frames.ts";
-import { sealed } from "./support/wire.ts";
+import { theWrongAnswersOver256Values } from "./support/sweep.ts";
 
 const THE_STATUSES = [
   "VALID",
@@ -52,6 +53,8 @@ const THE_SENSORS = [
   },
 ] as const;
 
+const THE_VALUES_BEYOND_20_BITS = [0x100000, 0x200000, 0x400000, 0x800000, 0xffffff];
+
 const THE_CODES_WITHOUT_A_MEASUREMENT = [1, 2, 3, 4, 5, 6, 7];
 
 const A_VIOLATED_CONSTRAINT = { outcome: "rejected", reason: "field-constraint" };
@@ -70,14 +73,6 @@ const accepted = (decoded: Uint8Array, fields: object) => ({
 const without = (fields: object, names: object) =>
   Object.fromEntries(Object.entries(fields).filter(([name]) => !(name in names)));
 
-const withByte = (decoded: Uint8Array, at: number, byte: number): Uint8Array<ArrayBuffer> => {
-  const protectedBytes = decoded.slice(0, -2);
-
-  protectedBytes[at] = byte;
-
-  return sealed(protectedBytes);
-};
-
 describe.each(THE_SENSORS)(
   "the $sensor part of a SAMPLE",
   ({ status, zeroed, firstMeasurementByte, lastMeasurementByte }) => {
@@ -95,10 +90,13 @@ describe.each(THE_SENSORS)(
       },
     );
 
-    it.each([0x08, 0xff])("refuses the whole SAMPLE under the unknown code %i", (code) => {
-      expect(readFrame(aSample({ ...zeroed, [status]: code }))).toStrictEqual(
-        A_VIOLATED_CONSTRAINT,
-      );
+    it("refuses the whole SAMPLE under every code but the eight known ones", () => {
+      expect(
+        theWrongAnswersOver256Values(
+          (code) => aSample({ ...zeroed, [status]: code }),
+          (code) => (code < THE_STATUSES.length ? "accepted" : "field-constraint"),
+        ),
+      ).toStrictEqual([]);
     });
 
     it("refuses the SAMPLE for any one nonzero measurement byte under a status other than VALID", () => {
@@ -137,7 +135,9 @@ describe("a raw field of the BMP280", () => {
     expect(readFrame(decoded)).toStrictEqual(
       accepted(decoded, { ...THE_REFERENCE_SAMPLE.fields, [field]: 0xfffff }),
     );
-    expect(readFrame(aSample({ [field]: 0x100000 }))).toStrictEqual(A_VIOLATED_CONSTRAINT);
+    expect(
+      THE_VALUES_BEYOND_20_BITS.map((value) => readFrame(aSample({ [field]: value }))),
+    ).toStrictEqual(THE_VALUES_BEYOND_20_BITS.map(() => A_VIOLATED_CONSTRAINT));
   });
 });
 
@@ -148,8 +148,43 @@ describe("a readiness flag of a DIAG", () => {
     expect(readFrame(decoded)).toStrictEqual(
       accepted(decoded, { ...THE_REFERENCE_DIAG.fields, [flag]: 0 }),
     );
-    expect(readFrame(aDiag({ [flag]: 2 }))).toStrictEqual(A_VIOLATED_CONSTRAINT);
-    expect(readFrame(aDiag({ [flag]: 255 }))).toStrictEqual(A_VIOLATED_CONSTRAINT);
+    expect(
+      theWrongAnswersOver256Values(
+        (value) => aDiag({ [flag]: value }),
+        (value) => (value < 2 ? "accepted" : "field-constraint"),
+      ),
+    ).toStrictEqual([]);
+  });
+});
+
+const A_DIAG_OF_DISTINCT_BYTES = {
+  uptimeS: 0x00132132,
+  recover: 0x49484746,
+  busClear: 0x4d4c4b4a,
+  mpuReady: 1,
+  mpuOk: 0x504f,
+  mpuNack: 0x5251,
+  mpuTimeout: 0x5453,
+  mpuBus: 0x5655,
+  mpuOther: 0x5857,
+  mpuCompError: 0x5a59,
+  bmpReady: 0,
+  bmpOk: 0x5d5c,
+  bmpNack: 0x5f5e,
+  bmpTimeout: 0x6160,
+  bmpBus: 0x6362,
+  bmpOther: 0x6564,
+  bmpCompError: 0x6766,
+  lastSampleSeq: 0x6b6a6968,
+};
+
+describe("the fields of a DIAG", () => {
+  it("are each read from their own bytes, the low byte first, when no two bytes are the same", () => {
+    const decoded = aDiag(A_DIAG_OF_DISTINCT_BYTES);
+
+    expect(readFrame(decoded)).toStrictEqual(
+      accepted(decoded, { ...THE_REFERENCE_DIAG.fields, ...A_DIAG_OF_DISTINCT_BYTES }),
+    );
   });
 });
 

@@ -3,7 +3,15 @@ import { describe, expect, it } from "vitest";
 import { createFrameReceiver, readFrame } from "../src/index.ts";
 
 import { bytesOf, joined } from "./support/bytes.ts";
-import { aDiag, aFrameOf, aSample, THE_REFERENCE_SAMPLE, withAWrongCrc } from "./support/frames.ts";
+import {
+  aDiag,
+  aFrameOf,
+  aSample,
+  THE_REFERENCE_SAMPLE,
+  withAWrongCrc,
+  withByte,
+} from "./support/frames.ts";
+import { theWrongAnswersOver256Values } from "./support/sweep.ts";
 import { theSegmentOf, theWireOf } from "./support/wire.ts";
 
 const SAMPLE = 0x01;
@@ -13,6 +21,12 @@ const DIAG = 0x02;
 const CALIB = 0x03;
 
 const AN_UNKNOWN_TYPE = 0x04;
+
+const THE_ANSWERS_TO_A_KNOWN_TYPE_OF_44_BYTES = new Map([
+  [SAMPLE, "accepted"],
+  [DIAG, "wrong-length"],
+  [CALIB, "wrong-length"],
+]);
 
 const rejected = (reason: string) => ({ outcome: "rejected", reason });
 
@@ -24,11 +38,6 @@ const THE_FRAMES_REFUSED_BY_BOTH_ENTRIES = [
     frame: "three bytes of an unsupported version",
     decoded: bytesOf("01 02 00"),
     verdict: rejected("too-short"),
-  },
-  {
-    frame: "version 0x02 with a right CRC",
-    decoded: aFrameOf({ type: SAMPLE, version: 0x02, length: 44 }),
-    verdict: skipped("unsupported-version"),
   },
   {
     frame: "version 0x00 with a wrong CRC",
@@ -68,7 +77,6 @@ const THE_FRAMES_REFUSED_BY_BOTH_ENTRIES = [
   ...[
     [0x00, 4],
     [AN_UNKNOWN_TYPE, 28],
-    [AN_UNKNOWN_TYPE, 44],
     [0xff, 45],
     [AN_UNKNOWN_TYPE, 46],
   ].map(([type = 0, length = 0]) => ({
@@ -106,6 +114,26 @@ describe("a frame that fails a check of section 8.2", () => {
       ]);
     },
   );
+});
+
+describe("a byte of the header, under a right CRC", () => {
+  it("is an unsupported version for every value but 1", () => {
+    expect(
+      theWrongAnswersOver256Values(
+        (version) => withByte(aSample(), 1, version),
+        (version) => (version === 1 ? "accepted" : "unsupported-version"),
+      ),
+    ).toStrictEqual([]);
+  });
+
+  it("is an unknown type for every value but 1, 2 and 3", () => {
+    expect(
+      theWrongAnswersOver256Values(
+        (type) => withByte(aSample(), 0, type),
+        (type) => THE_ANSWERS_TO_A_KNOWN_TYPE_OF_44_BYTES.get(type) ?? "unknown-type",
+      ),
+    ).toStrictEqual([]);
+  });
 });
 
 describe("a segment that is no COBS", () => {

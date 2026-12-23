@@ -9,6 +9,14 @@ type Reason = Exclude<Candidate, { outcome: "accepted" }>["reason"];
 
 export type Range = readonly [first: number, last: number];
 
+export type Intervals =
+  | { readonly first: number; readonly others: number }
+  | {
+      readonly firstTenth?: number;
+      readonly everyTenth: readonly number[];
+      readonly others: number;
+    };
+
 export interface SampleRun {
   readonly sequence: Range;
   readonly mpuStatus?: SensorStatus;
@@ -17,7 +25,8 @@ export interface SampleRun {
   readonly lastMpuTimeMs?: number;
   readonly firstBmpTimeMs?: number;
   readonly lastBmpTimeMs?: number;
-  readonly intervalsMs?: { readonly first: number; readonly others: number };
+  readonly intervalBeforeMs?: number;
+  readonly intervalsMs?: Intervals;
   readonly bmpLagMs?: number;
 }
 

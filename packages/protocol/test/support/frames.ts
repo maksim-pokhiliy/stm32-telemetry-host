@@ -133,6 +133,18 @@ export const aFrameOf = ({
     ),
   );
 
+export const withByte = (
+  decoded: Uint8Array,
+  at: number,
+  byte: number,
+): Uint8Array<ArrayBuffer> => {
+  const protectedBytes = protectedBytesOf({ decoded });
+
+  protectedBytes[at] = byte;
+
+  return sealed(protectedBytes);
+};
+
 export const withAWrongCrc = (
   decoded: Uint8Array,
   wrongIn: "low" | "high" = "low",
