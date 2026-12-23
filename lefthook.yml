@@ -1,0 +1,31 @@
+pre-commit:
+  jobs:
+    - name: secrets
+      run: node scripts/check-secrets.mjs
+    - name: eslint
+      glob: "*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}"
+      run: node scripts/staged-lint.mjs {staged_files}
+      stage_fixed: true
+    - name: prettier
+      glob: "*.{ts,tsx,mts,cts,json,yml,yaml,cjs,mjs,js,css,html,md}"
+      run: pnpm prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: pnpm commitlint --edit {1}
+
+pre-push:
+  piped: true
+  jobs:
+    - name: protected-branches
+      script: protected-branches.sh
+      runner: sh
+      use_stdin: true
+    - name: dep-check
+      run: pnpm dep:check
+    - name: lint
+      run: pnpm lint
+    - name: check-types
+      run: pnpm check-types
