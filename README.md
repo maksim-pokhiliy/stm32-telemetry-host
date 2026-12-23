@@ -4,7 +4,7 @@ Host side of the [STM32 telemetry node](https://github.com/maksim-pokhiliy/stm32
 
 ## Status
 
-Phase 2 starts here: M7, the bridge, then M8, the dashboard. The firmware shipped M6, the framed telemetry stream, on 1 Dec 2026, and its M9 runs in parallel with this phase. The monorepo and its checks are in place, and the two applications are still bare: the parser comes next, then the bridge. The repo was opened on 27 Nov 2026 as the home of the byte streams recorded from the board during M6: [dumps/](dumps/).
+Phase 2 starts here: M7, the bridge, then M8, the dashboard. The firmware shipped M6, the framed telemetry stream, on 1 Dec 2026, and its M9 runs in parallel with this phase. The monorepo, its checks and the frame parser are in place, and the two applications are still bare: the bridge comes next. The repo was opened on 27 Nov 2026 as the home of the byte streams recorded from the board during M6: [dumps/](dumps/).
 
 ## Roadmap
 
@@ -62,6 +62,7 @@ The repo is a pnpm and Turborepo workspace on Node 24:
 
 - `apps/bridge`: the bridge, a Node program that runs from its TypeScript source;
 - `apps/dashboard`: the dashboard, a static site built by Vite;
+- `packages/protocol`: the parser of the board's frames, which the bridge and the dashboard will share;
 - `packages/eslint-config` and `packages/typescript-config`: the shared configuration.
 
 ```sh
