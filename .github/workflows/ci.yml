@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/setup
+      - name: Commit messages
+        if: github.event_name == 'pull_request'
+        env:
+          THE_BASE: ${{ github.event.pull_request.base.sha }}
+          THE_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: pnpm commitlint --from "$THE_BASE" --to "$THE_HEAD" --verbose
+      - id: playwright
+        working-directory: apps/dashboard
+        run: node -p "'version=' + require('playwright/package.json').version" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      - run: pnpm browser:install --with-deps
+      - run: pnpm verify
+
+  ci-success:
+    name: CI Success
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: always()
+    needs: [checks]
+    steps:
+      - name: Fail if any required job did not pass
+        if: needs.checks.result != 'success'
+        run: exit 1

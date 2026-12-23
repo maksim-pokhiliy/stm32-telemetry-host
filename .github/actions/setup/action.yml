@@ -1,0 +1,13 @@
+name: Setup workspace
+description: Install pnpm at the version package.json pins, Node at the version .nvmrc names, and the dependencies from the frozen lockfile.
+
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@v6.1.1
+    - uses: actions/setup-node@v7.2.0
+      with:
+        node-version-file: .nvmrc
+        cache: pnpm
+    - run: pnpm install --frozen-lockfile
+      shell: bash
